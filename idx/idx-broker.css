@@ -1,0 +1,158 @@
+/* ASH Real Estate: IDX Broker custom CSS
+   Paste into IDX Broker > Designs > Website > Custom CSS (Global).
+   The ASH fonts load from the wrapper page, so these rules can use them directly.
+   Brand: Midnight Navy #071638 · Warm Ivory #F6F4EF · Limestone #D8D3C9 · Slate #5F6875 */
+
+#IDX-main {
+  font-family: "Jost", "Helvetica Neue", Arial, sans-serif;
+  color: #071638;
+  font-size: 16px;
+  line-height: 1.6;
+}
+#IDX-main a { color: #071638; text-underline-offset: 3px; }
+#IDX-main a:hover { color: #5F6875; }
+
+/* Headings */
+#IDX-main h1, #IDX-main h2, #IDX-main h3,
+#IDX-main .IDX-pageTitle, #IDX-main .IDX-panel-title {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 400;
+  color: #071638;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+#IDX-main h1, #IDX-main .IDX-pageTitle { font-size: clamp(32px, 4vw, 48px); margin: 0 0 24px; }
+
+/* Buttons */
+#IDX-main .IDX-btn,
+#IDX-main button,
+#IDX-main input[type="submit"] {
+  font-family: "Jost", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  border-radius: 0;
+  border: 1px solid #071638;
+  background: #071638;
+  color: #F6F4EF;
+  padding: 12px 24px;
+  box-shadow: none;
+  text-shadow: none;
+  transition: background 0.2s, color 0.2s;
+}
+#IDX-main .IDX-btn:hover,
+#IDX-main button:hover,
+#IDX-main input[type="submit"]:hover { background: #0e2150; color: #F6F4EF; }
+#IDX-main .IDX-btn-default,
+#IDX-main .IDX-btn-link {
+  background: transparent;
+  color: #071638;
+}
+#IDX-main .IDX-btn-default:hover { background: #071638; color: #F6F4EF; }
+
+/* Form fields */
+#IDX-main .IDX-form-control,
+#IDX-main input[type="text"],
+#IDX-main input[type="email"],
+#IDX-main input[type="tel"],
+#IDX-main input[type="number"],
+#IDX-main select,
+#IDX-main textarea {
+  font-family: "Jost", Arial, sans-serif;
+  font-size: 16px;
+  color: #071638;
+  background: #FFFFFF;
+  border: 1px solid rgba(7, 22, 56, 0.22);
+  border-radius: 0;
+  box-shadow: none;
+  min-height: 46px;
+  padding: 10px 14px;
+}
+#IDX-main .IDX-form-control:focus,
+#IDX-main input:focus,
+#IDX-main select:focus,
+#IDX-main textarea:focus {
+  outline: 2px solid #071638;
+  outline-offset: 1px;
+  border-color: #071638;
+}
+#IDX-main label, #IDX-main .IDX-control-label {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #5F6875;
+}
+
+/* Panels and boxes */
+#IDX-main .IDX-panel,
+#IDX-main .IDX-well {
+  background: #FFFFFF;
+  border: 1px solid rgba(7, 22, 56, 0.12);
+  border-radius: 0;
+  box-shadow: none;
+}
+#IDX-main .IDX-panel-heading {
+  background: #F6F4EF;
+  border-bottom: 1px solid rgba(7, 22, 56, 0.12);
+  border-radius: 0;
+}
+
+/* Search results: cards like the ASH site */
+#IDX-main .IDX-resultsCell {
+  background: #FFFFFF;
+  border: 1px solid rgba(7, 22, 56, 0.1);
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+  transition: box-shadow 0.25s;
+}
+#IDX-main .IDX-resultsCell:hover { box-shadow: 0 14px 34px rgba(7, 22, 56, 0.12); }
+#IDX-main .IDX-resultsPhoto { overflow: hidden; }
+#IDX-main .IDX-resultsPhotoImg,
+#IDX-main .IDX-resultsPhoto img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  width: 100%;
+  transition: transform 0.6s ease;
+}
+#IDX-main .IDX-resultsCell:hover .IDX-resultsPhotoImg,
+#IDX-main .IDX-resultsCell:hover .IDX-resultsPhoto img { transform: scale(1.03); }
+#IDX-main .IDX-field-listingPrice .IDX-text,
+#IDX-main .IDX-resultsPrice {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 26px;
+  color: #071638;
+}
+#IDX-main .IDX-resultsAddress,
+#IDX-main .IDX-resultsAddressLink {
+  font-size: 15px;
+  color: #071638;
+  text-decoration: none;
+}
+#IDX-main .IDX-label { color: #5F6875; font-size: 13px; }
+
+/* Listing details */
+#IDX-main #IDX-detailsAddress,
+#IDX-main .IDX-detailsAddress {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(28px, 3.4vw, 42px);
+  color: #071638;
+}
+#IDX-main #IDX-detailsHead .IDX-field-listingPrice .IDX-text {
+  font-size: clamp(26px, 3vw, 36px);
+}
+
+/* Pagination and tabs */
+#IDX-main .IDX-pagination a,
+#IDX-main .IDX-pagination span {
+  border-radius: 0;
+  border-color: rgba(7, 22, 56, 0.16);
+  color: #071638;
+}
+#IDX-main .IDX-pagination .IDX-active a,
+#IDX-main .IDX-pagination .IDX-active span { background: #071638; color: #F6F4EF; border-color: #071638; }
+#IDX-main .IDX-nav-tabs > li > a { border-radius: 0; color: #5F6875; }
+#IDX-main .IDX-nav-tabs > li.IDX-active > a { color: #071638; border-bottom: 2px solid #071638; }
+
+/* Map pins and accents */
+#IDX-main .IDX-mapPin, #IDX-main .IDX-badge { background: #071638; color: #F6F4EF; }
