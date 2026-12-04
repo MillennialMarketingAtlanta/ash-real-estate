@@ -60,9 +60,9 @@
   </div>
   <div class="wrap narrow contact-grid">
     <!-- CRM: this form posts to CRM.endpoint in js/site.js. Field names map to CRM fields. -->
-    <form class="form" data-crm-form="contact" novalidate>
-      <div class="f"><label for="c-first">First name</label><input id="c-first" name="firstName" autocomplete="given-name" required></div>
-      <div class="f"><label for="c-last">Last name</label><input id="c-last" name="lastName" autocomplete="family-name" required></div>
+    <form class="form" data-crm-form="contact" data-remedi-name="Contact Form" novalidate>
+      <div class="f"><label for="c-first">First name</label><input id="c-first" name="first_name" autocomplete="given-name" required></div>
+      <div class="f"><label for="c-last">Last name</label><input id="c-last" name="last_name" autocomplete="family-name" required></div>
       <div class="f"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
       <div class="f"><label for="c-phone">Phone</label><input id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
       <div class="f full"><label for="c-interest">How can we help?</label>
@@ -76,7 +76,7 @@
           <option value="other">Something else</option>
         </select></div>
       <div class="f full"><label for="c-msg">Message</label><textarea id="c-msg" name="message"></textarea></div>
-      <label class="check full"><input type="checkbox" name="consent" value="yes" required><span>I agree that ASH Real Estate may contact me by phone, text or email about my inquiry, and to the <a href="privacy.html">Privacy Policy</a>. Message and data rates may apply. Reply STOP to opt out of texts.</span></label>
+      <label class="check full" data-remedi-consent><input type="checkbox" name="consent" value="yes" required><span>I agree that ASH Real Estate may contact me by phone, text or email about my inquiry, and to the <a href="privacy.html">Privacy Policy</a>. Message and data rates may apply. Reply STOP to opt out of texts.</span></label>
       <div class="full"><button class="btn" type="submit">Send Message</button></div>
       <p class="form-status" role="status" aria-live="polite"></p>
     </form>
@@ -120,5 +120,7 @@
   </div>
 </footer>
 <script src="js/site.js"></script>
+<script src="https://www.remedire.com/api/public/leads.js?s=CXlGN7ZOtSt8bRguOPPU8zuK"
+  data-source="CXlGN7ZOtSt8bRguOPPU8zuK" async></script>
 </body>
 </html>

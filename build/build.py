@@ -149,6 +149,8 @@ def page(file, title, desc, active, body):
 </main>
 {FOOTER}
 <script src="js/site.js"></script>
+<script src="https://www.remedire.com/api/public/leads.js?s=CXlGN7ZOtSt8bRguOPPU8zuK"
+  data-source="CXlGN7ZOtSt8bRguOPPU8zuK" async></script>
 </body>
 </html>
 '''
@@ -367,4 +369,5 @@ _w = _w.replace('<link rel="stylesheet" href="' + SITE + '/css/site.css">',
                 '<link rel="stylesheet" href="' + SITE + '/css/site.css">\n<meta name="robots" content="noindex">')
 _w = _re.sub(r'<link rel="canonical"[^>]*>\n?', '', _w)
 _w = _re.sub(r'<meta property="og:url"[^>]*>\n?', '', _w)
+_w = _re.sub(r'<script src="https://www.remedire.com[^>]*>\s*</script>\n?', '', _w, flags=_re.S)
 (OUT / "idx-wrapper.html").write_text(_w)

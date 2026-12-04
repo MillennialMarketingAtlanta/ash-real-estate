@@ -126,6 +126,25 @@
     if (interest && sel && [...sel.options].some(o => o.value === interest)) sel.value = interest;
   } catch (e) {}
 
+  /* Lead forms: check required fields first, in the capture phase on the document,
+     so an incomplete form never reaches the CRM script (it also listens for submit). */
+  document.addEventListener("submit", (ev) => {
+    const form = ev.target;
+    if (!form.matches || !form.matches("form[data-crm-form]")) return;
+    let firstBad = null;
+    form.querySelectorAll("[required]").forEach(el => {
+      const bad = el.type === "checkbox" ? !el.checked : !el.value.trim() || (el.type === "email" && !/^\S+@\S+\.\S+$/.test(el.value));
+      el.setAttribute("aria-invalid", bad ? "true" : "false");
+      if (bad && !firstBad) firstBad = el;
+    });
+    if (firstBad) {
+      ev.preventDefault(); ev.stopPropagation();
+      const st = form.querySelector(".form-status");
+      if (st) { st.textContent = "Please complete the highlighted fields."; st.classList.add("show"); }
+      firstBad.focus();
+    }
+  }, true);
+
   /* Lead forms */
   document.querySelectorAll("form[data-crm-form]").forEach(form => {
     const status = form.querySelector(".form-status");
@@ -140,24 +159,51 @@
       });
       if (firstBad) { say("Please complete the highlighted fields."); firstBad.focus(); return; }
 
-      const data = Object.fromEntries(new FormData(form).entries());
+      /* Readable labels for the lead email: each field's label, and the chosen option's text */
+      const data = {};
+      new FormData(form).forEach((val, key) => {
+        if (key === "consent" || key.indexOf("_remedi") === 0) return;
+        const el = form.elements[key];
+        const lab = el && el.id ? form.querySelector(`label[for="${el.id}"]`) : null;
+        const name = lab ? lab.textContent.trim().replace(/\s*\*$/, "") : key;
+        const shown = el && el.tagName === "SELECT" ? el.options[el.selectedIndex].text : val;
+        data[name] = shown;
+      });
+      const formNames = { "contact": "Contact Form", "listing-alerts": "Listing Alerts Sign-Up" };
       const payload = { _subject: (CRM.subjects[form.dataset.crmForm] || "New Website Lead"), _template: "table", _captcha: "false",
-        ...(data.email ? { _replyto: data.email } : {}),
-        form: form.dataset.crmForm, page: location.pathname, source: CRM.source, submittedAt: new Date().toLocaleString("en-US", { timeZone: "America/Chicago" }), ...data };
+        ...(form.elements.email && form.elements.email.value ? { _replyto: form.elements.email.value } : {}),
+        "Form": formNames[form.dataset.crmForm] || form.dataset.crmForm,
+        "Submitted": new Date().toLocaleString("en-US", { timeZone: "America/Chicago", dateStyle: "medium", timeStyle: "short" }) + " CT",
+        ...data,
+        "Consent to contact": form.elements.consent && form.elements.consent.checked ? "Yes" : "No",
+        "Page": location.href.split("?")[0] };
 
-      if (!CRM.endpoint) { say("This form isn't connected yet. It will send to the ASH team once the CRM is set up."); return; }
+      if (!CRM.endpoint) { say("This form isn't connected yet."); return; }
       const btn = form.querySelector("[type=submit]");
-      if (btn) btn.disabled = true;
+      const label = btn ? btn.textContent : "";
+      if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
+      if (status) status.classList.remove("show");
       try {
         const res = await fetch(CRM.endpoint, { method: "POST", headers: CRM.headers, body: JSON.stringify(payload) });
         const out = await res.json().catch(() => ({}));
         if (!res.ok || out.success === "false" || out.success === false) throw new Error(res.status);
         if (typeof window.gtag === "function") window.gtag("event", "generate_lead", { form_name: form.dataset.crmForm });
-        form.reset();
-        say("Thank you. Your message has been sent, and a member of our team will be in touch within one business day.");
+        /* Replace the form with a clear thank-you */
+        const done = document.createElement("div");
+        done.className = "form-done";
+        done.setAttribute("role", "status");
+        done.tabIndex = -1;
+        const first = ((form.elements.first_name && form.elements.first_name.value) || (form.elements.name && form.elements.name.value) || "").trim().split(/\s+/)[0];
+        done.innerHTML = form.dataset.crmForm === "listing-alerts"
+          ? `<h3>You're on the List</h3><p>Thank you${first ? ", " + first.replace(/[<>&"]/g, "") : ""}. We'll send new listings that match your search as they come to market.</p>`
+          : `<h3>Thank You${first ? ", " + first.replace(/[<>&"]/g, "") : ""}</h3><p>Your message has been sent. A member of our team will be in touch within one business day. If it's urgent, call us at <a href="tel:+13342461646">(334) 246-1646</a>.</p>`;
+        form.replaceWith(done);
+        done.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" });
+        done.focus({ preventScroll: true });
       } catch (e) {
-        say("Your message didn't send. Please try again, or call the office directly.");
-      } finally { if (btn) btn.disabled = false; }
+        say("Your message didn't send. Please try again, or call us at (334) 246-1646.");
+        if (btn) { btn.disabled = false; btn.textContent = label; }
+      }
     });
   });
 

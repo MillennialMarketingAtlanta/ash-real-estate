@@ -109,7 +109,7 @@ def page_bodies(h):
       <p class="lede">From the charm of established Auburn neighborhoods to the growing communities surrounding Opelika, discover homes that complement the way you live and where you envision your next chapter.</p>
     </div>
     <!--IDX:quick-search-->
-    <form class="hs-form" action="search.html" method="get" role="search">
+    <form class="hs-form" action="search.html" method="get" role="search" data-remedi-skip>
       <label class="hs-q" for="q-loc"><span class="sr">City, neighborhood, ZIP or address</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
         <input id="q-loc" name="location" placeholder="City, neighborhood, ZIP or address" autocomplete="off"></label>
@@ -195,7 +195,7 @@ def page_bodies(h):
 <!--IDX:search-->
 <section class="filterbar" aria-label="Filter properties">
   <div class="wrap">
-    <form action="search.html" method="get" role="search">{QS_FIELDS.replace('id="q-', 'id="s-').replace('for="q-', 'for="s-')}
+    <form action="search.html" method="get" role="search" data-remedi-skip>{QS_FIELDS.replace('id="q-', 'id="s-').replace('for="q-', 'for="s-')}
       <div class="field"><label for="s-baths">Bathrooms</label><select id="s-baths" name="baths"><option value="">Any</option><option>2+</option><option>3+</option><option>4+</option></select></div>
       <button class="btn" type="submit" style="margin-left:22px">Update Results</button>
     </form>
@@ -227,11 +227,11 @@ def page_bodies(h):
 <section class="band on-navy">
   <div class="wrap cols-2">
     <div><h2>New Listings, Sent to You</h2><span class="bar"></span><p class="lede">Tell us what you&rsquo;re looking for, and we&rsquo;ll let you know when the right home comes along.</p></div>
-    <form class="form" data-crm-form="listing-alerts" novalidate>
+    <form class="form" data-crm-form="listing-alerts" data-remedi-name="Listing Alerts" novalidate>
       <div class="f"><label for="la-name">Name</label><input id="la-name" name="name" autocomplete="name" required></div>
       <div class="f"><label for="la-email">Email</label><input id="la-email" name="email" type="email" autocomplete="email" required></div>
       <div class="f full"><label for="la-area">Areas and price range</label><input id="la-area" name="criteria" placeholder="e.g. Auburn or Opelika, 4 bedrooms, up to $600,000"></div>
-      <label class="check full"><input type="checkbox" name="consent" value="yes" required><span>I agree to receive listing emails from ASH Real Estate and to the <a href="privacy.html">Privacy Policy</a>. I can unsubscribe at any time.</span></label>
+      <label class="check full" data-remedi-consent><input type="checkbox" name="consent" value="yes" required><span>I agree to receive listing emails from ASH Real Estate and to the <a href="privacy.html">Privacy Policy</a>. I can unsubscribe at any time.</span></label>
       <div class="full"><button class="btn" type="submit">Create My Alert</button></div>
       <p class="form-status" role="status" aria-live="polite"></p>
     </form>
@@ -363,9 +363,9 @@ def page_bodies(h):
   </div>
   <div class="wrap narrow contact-grid">
     <!-- CRM: this form posts to CRM.endpoint in js/site.js. Field names map to CRM fields. -->
-    <form class="form" data-crm-form="contact" novalidate>
-      <div class="f"><label for="c-first">First name</label><input id="c-first" name="firstName" autocomplete="given-name" required></div>
-      <div class="f"><label for="c-last">Last name</label><input id="c-last" name="lastName" autocomplete="family-name" required></div>
+    <form class="form" data-crm-form="contact" data-remedi-name="Contact Form" novalidate>
+      <div class="f"><label for="c-first">First name</label><input id="c-first" name="first_name" autocomplete="given-name" required></div>
+      <div class="f"><label for="c-last">Last name</label><input id="c-last" name="last_name" autocomplete="family-name" required></div>
       <div class="f"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
       <div class="f"><label for="c-phone">Phone</label><input id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
       <div class="f full"><label for="c-interest">How can we help?</label>
@@ -379,7 +379,7 @@ def page_bodies(h):
           <option value="other">Something else</option>
         </select></div>
       <div class="f full"><label for="c-msg">Message</label><textarea id="c-msg" name="message"></textarea></div>
-      <label class="check full"><input type="checkbox" name="consent" value="yes" required><span>I agree that ASH Real Estate may contact me by phone, text or email about my inquiry, and to the <a href="privacy.html">Privacy Policy</a>. Message and data rates may apply. Reply STOP to opt out of texts.</span></label>
+      <label class="check full" data-remedi-consent><input type="checkbox" name="consent" value="yes" required><span>I agree that ASH Real Estate may contact me by phone, text or email about my inquiry, and to the <a href="privacy.html">Privacy Policy</a>. Message and data rates may apply. Reply STOP to opt out of texts.</span></label>
       <div class="full"><button class="btn" type="submit">Send Message</button></div>
       <p class="form-status" role="status" aria-live="polite"></p>
     </form>

@@ -46,7 +46,7 @@
 <!--IDX:search-->
 <section class="filterbar" aria-label="Filter properties">
   <div class="wrap">
-    <form action="search.html" method="get" role="search">
+    <form action="search.html" method="get" role="search" data-remedi-skip>
   <div class="field"><label for="s-loc">Location</label><input id="s-loc" name="location" placeholder="City, neighborhood or ZIP" autocomplete="off"></div>
   <div class="field"><label for="s-price">Price</label><select id="s-price" name="price"><option value="">Any price</option><option>Under $400,000</option><option>$400,000 – $700,000</option><option>$700,000 – $1,000,000</option><option>$1,000,000+</option></select></div>
   <div class="field"><label for="s-beds">Bedrooms</label><select id="s-beds" name="beds"><option value="">Any</option><option>2+</option><option>3+</option><option>4+</option><option>5+</option></select></div>
@@ -242,11 +242,11 @@
 <section class="band on-navy">
   <div class="wrap cols-2">
     <div><h2>New Listings, Sent to You</h2><span class="bar"></span><p class="lede">Tell us what you&rsquo;re looking for, and we&rsquo;ll let you know when the right home comes along.</p></div>
-    <form class="form" data-crm-form="listing-alerts" novalidate>
+    <form class="form" data-crm-form="listing-alerts" data-remedi-name="Listing Alerts" novalidate>
       <div class="f"><label for="la-name">Name</label><input id="la-name" name="name" autocomplete="name" required></div>
       <div class="f"><label for="la-email">Email</label><input id="la-email" name="email" type="email" autocomplete="email" required></div>
       <div class="f full"><label for="la-area">Areas and price range</label><input id="la-area" name="criteria" placeholder="e.g. Auburn or Opelika, 4 bedrooms, up to $600,000"></div>
-      <label class="check full"><input type="checkbox" name="consent" value="yes" required><span>I agree to receive listing emails from ASH Real Estate and to the <a href="privacy.html">Privacy Policy</a>. I can unsubscribe at any time.</span></label>
+      <label class="check full" data-remedi-consent><input type="checkbox" name="consent" value="yes" required><span>I agree to receive listing emails from ASH Real Estate and to the <a href="privacy.html">Privacy Policy</a>. I can unsubscribe at any time.</span></label>
       <div class="full"><button class="btn" type="submit">Create My Alert</button></div>
       <p class="form-status" role="status" aria-live="polite"></p>
     </form>
@@ -282,5 +282,7 @@
   </div>
 </footer>
 <script src="js/site.js"></script>
+<script src="https://www.remedire.com/api/public/leads.js?s=CXlGN7ZOtSt8bRguOPPU8zuK"
+  data-source="CXlGN7ZOtSt8bRguOPPU8zuK" async></script>
 </body>
 </html>
