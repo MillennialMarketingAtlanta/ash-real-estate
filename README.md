@@ -61,17 +61,9 @@ Once listings are live, replace the preview content with the IDX Broker widget c
 The footer has a comment where the MLS attribution and disclaimer go.
 
 ## Website form leads
-Each lead form goes to two places:
-- **Remedi CRM:** the Remedi lead script before `</body>` on every page (not on the IDX wrapper) sends each submission to Remedi with `ashrealestatehome.com` as the Source. Search forms carry `data-remedi-skip` so searches aren't sent as leads, and the consent checkboxes carry `data-remedi-consent` so Remedi doesn't add a second consent line. Field names follow Remedi's: `first_name`, `last_name`, `name`, `email`, `phone`, `message`.
-- **Email:** a copy goes to info@ (below).
+Each lead form goes to **Remedi CRM**: the Remedi lead script before `</body>` on every page (not on the IDX wrapper) sends each submission to Remedi with `ashrealestatehome.com` as the Source, and Remedi emails the lead notification to info@. Search forms carry `data-remedi-skip` so searches aren't sent as leads, and the consent checkboxes carry `data-remedi-consent` so Remedi doesn't add a second consent line. Field names follow Remedi's: `first_name`, `last_name`, `name`, `email`, `phone`, `message`.
 
-The site checks required fields before either receives anything, so only complete leads are sent.
-
-The Contact form and the listing alerts sign-up email every submission to **info@ashrealestatehome.com** through FormSubmit (formsubmit.co), a free form-to-email service for static sites. Set in `js/site.js` (`CRM.endpoint`).
-
-**One-time activation:** the first time someone submits a form on the live site, FormSubmit emails info@ an activation link. Click **Activate Form**; nothing is delivered until then. Submit a test from the live site right after launch so this is done before real visitors arrive.
-
-Each email's subject says which form it came from, and replying goes straight to the visitor. Links can preselect the inquiry type, for example `contact.html?interest=valuation`.
+The site checks required fields before Remedi receives anything, so only complete leads are sent, then replaces the form with a thank-you. Links can preselect the inquiry type, for example `contact.html?interest=valuation`.
 
 ## Google Analytics and Search Console
 The Google tag (`GTM-NXGV4LXR`) is set as `GA_ID` at the top of `build/build.py`. The tag goes on every page, including the IDX Broker wrapper, so search and listing pages on `search.ashrealestatehome.com` are counted too. A successful form submission records a `generate_lead` event; mark it as a key event in GA4 to count leads.

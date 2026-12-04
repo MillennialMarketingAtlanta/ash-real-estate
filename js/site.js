@@ -1,23 +1,8 @@
 /* ASH Real Estate — site script */
 {
-  /* ---------------------------------------------------------------
-     CRM CONNECTION
-     Every lead form on the site carries data-crm-form="<type>".
-     When the CRM is chosen, set CRM.endpoint to its form/webhook URL
-     (e.g. Follow Up Boss, Lofty, kvCORE, HubSpot or a Zapier hook).
-     The payload is JSON: { form, page, submittedAt, ...fields }.
-     Until then, forms validate and tell the visitor they are not yet
-     connected; nothing is sent anywhere.
-  ---------------------------------------------------------------- */
-  /* Leads are emailed to info@ashrealestatehome.com through FormSubmit (formsubmit.co).
-     The first submission sends a one-time activation email to that inbox; click
-     "Activate Form" in it, and every lead after that arrives as an email. */
-  const CRM = {
-    endpoint: "https://formsubmit.co/ajax/info@ashrealestatehome.com",
-    headers: { "Content-Type": "application/json", "Accept": "application/json" },
-    source: "ashrealestatehome.com",
-    subjects: { "contact": "New Website Lead: Contact Form", "listing-alerts": "New Website Lead: Listing Alerts Sign-Up" }
-  };
+  /* Leads go to Remedi only: the Remedi script (before </body>) captures each
+     submission, and Remedi sends the notification email to info@. This file just
+     checks required fields first and shows the visitor a thank-you. */
 
   const root = document.documentElement;
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -149,7 +134,7 @@
   document.querySelectorAll("form[data-crm-form]").forEach(form => {
     const status = form.querySelector(".form-status");
     const say = (msg) => { if (status) { status.textContent = msg; status.classList.add("show"); } };
-    form.addEventListener("submit", async (ev) => {
+    form.addEventListener("submit", (ev) => {
       ev.preventDefault();
       let firstBad = null;
       form.querySelectorAll("[required]").forEach(el => {
@@ -159,34 +144,7 @@
       });
       if (firstBad) { say("Please complete the highlighted fields."); firstBad.focus(); return; }
 
-      /* Readable labels for the lead email: each field's label, and the chosen option's text */
-      const data = {};
-      new FormData(form).forEach((val, key) => {
-        if (key === "consent" || key.indexOf("_remedi") === 0) return;
-        const el = form.elements[key];
-        const lab = el && el.id ? form.querySelector(`label[for="${el.id}"]`) : null;
-        const name = lab ? lab.textContent.trim().replace(/\s*\*$/, "") : key;
-        const shown = el && el.tagName === "SELECT" ? el.options[el.selectedIndex].text : val;
-        data[name] = shown;
-      });
-      const formNames = { "contact": "Contact Form", "listing-alerts": "Listing Alerts Sign-Up" };
-      const payload = { _subject: (CRM.subjects[form.dataset.crmForm] || "New Website Lead"), _template: "table", _captcha: "false",
-        ...(form.elements.email && form.elements.email.value ? { _replyto: form.elements.email.value } : {}),
-        "Form": formNames[form.dataset.crmForm] || form.dataset.crmForm,
-        "Submitted": new Date().toLocaleString("en-US", { timeZone: "America/Chicago", dateStyle: "medium", timeStyle: "short" }) + " CT",
-        ...data,
-        "Consent to contact": form.elements.consent && form.elements.consent.checked ? "Yes" : "No",
-        "Page": location.href.split("?")[0] };
-
-      if (!CRM.endpoint) { say("This form isn't connected yet."); return; }
-      const btn = form.querySelector("[type=submit]");
-      const label = btn ? btn.textContent : "";
-      if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
-      if (status) status.classList.remove("show");
       try {
-        const res = await fetch(CRM.endpoint, { method: "POST", headers: CRM.headers, body: JSON.stringify(payload) });
-        const out = await res.json().catch(() => ({}));
-        if (!res.ok || out.success === "false" || out.success === false) throw new Error(res.status);
         if (typeof window.gtag === "function") window.gtag("event", "generate_lead", { form_name: form.dataset.crmForm });
         /* Replace the form with a clear thank-you */
         const done = document.createElement("div");
@@ -200,10 +158,7 @@
         form.replaceWith(done);
         done.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" });
         done.focus({ preventScroll: true });
-      } catch (e) {
-        say("Your message didn't send. Please try again, or call us at (334) 246-1646.");
-        if (btn) { btn.disabled = false; btn.textContent = label; }
-      }
+      } catch (e) {}
     });
   });
 
