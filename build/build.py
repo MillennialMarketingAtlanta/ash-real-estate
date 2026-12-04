@@ -133,8 +133,8 @@ def page(file, title, desc, active, body):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="{SITE}/images/og-image.jpg">
-<meta property="og:url" content="{SITE}/{"" if file == "index.html" else file}">
-<link rel="canonical" href="{SITE}/{"" if file == "index.html" else file}">
+<meta property="og:url" content="{SITE}/{"" if file == "index.html" else file[:-5]}">
+<link rel="canonical" href="{SITE}/{"" if file == "index.html" else file[:-5]}">
 <meta name="theme-color" content="#071638">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
@@ -347,9 +347,20 @@ page("privacy.html", "Privacy Policy | ASH Real Estate",
 
 print("built", sorted(p.name for p in OUT.glob("*.html")))
 
+# ---------------------------------------------------------------- CLEAN ADDRESSES
+# Links read /search, /services and so on (GitHub Pages serves search.html at /search).
+import re as _re
+_PAGES = "index|search|about|agents|services|contact|privacy"
+def clean_links(doc):
+    doc = _re.sub(r'href="index\.html', 'href="/', doc)
+    return _re.sub(rf'href="({_PAGES})\.html', r'href="/\1', doc)
+for _f in OUT.glob("*.html"):
+    if _f.name != "idx-wrapper.html":
+        _f.write_text(clean_links(_f.read_text()))
+
 # ---------------------------------------------------------------- DOMAIN (GitHub Pages custom domain, sitemap, robots)
 (OUT / "CNAME").write_text("ashrealestatehome.com\n")
-_pages = ["", "search.html", "about.html", "agents.html", "services.html", "contact.html", "privacy.html"]
+_pages = ["", "search", "about", "agents", "services", "contact", "privacy"]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{SITE}/{u}</loc></url>\n" for u in _pages) + "</urlset>\n")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
@@ -363,8 +374,8 @@ page("idx-wrapper.html", "Search Homes | ASH Real Estate",
      "Search homes for sale in Auburn, Opelika and Lee County, Alabama with ASH Real Estate.",
      "search.html",
      '<div class="idx-main"><div class="wrap">\n<div id="idxStart"></div><div id="idxStop"></div>\n</div></div>')
-_w = (OUT / "idx-wrapper.html").read_text()
-_w = _re.sub(r'(href|src)="(?!https?:|mailto:|tel:|#|data:)([^"]+)"', lambda m: f'{m.group(1)}="{SITE}/{m.group(2)}"', _w)
+_w = clean_links((OUT / "idx-wrapper.html").read_text())
+_w = _re.sub(r'(href|src)="(?!https?:|mailto:|tel:|#|data:)([^"]+)"', lambda m: f'{m.group(1)}="{SITE}/{m.group(2).lstrip("/")}"', _w)
 _w = _w.replace('<link rel="stylesheet" href="' + SITE + '/css/site.css">',
                 '<link rel="stylesheet" href="' + SITE + '/css/site.css">\n<meta name="robots" content="noindex">')
 _w = _re.sub(r'<link rel="canonical"[^>]*>\n?', '', _w)

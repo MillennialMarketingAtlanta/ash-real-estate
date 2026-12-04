@@ -104,7 +104,7 @@
     search?.addEventListener("input", apply);
   }
 
-  /* Pre-select the inquiry type from ?interest=… (e.g. contact.html?interest=selling) */
+  /* Pre-select the inquiry type from ?interest=… (e.g. /contact?interest=selling) */
   try {
     const interest = new URLSearchParams(location.search).get("interest");
     const sel = document.querySelector("select[name=interest]");
@@ -324,7 +324,7 @@
     if (!still) { wrap.classList.add("pre"); onView(wrap, () => wrap.classList.add("in"), 0.3); }
   });
 
-  /* Search page: browse by area (deep-linkable, e.g. search.html#opelika) */
+  /* Search page: browse by area (deep-linkable, e.g. /search#opelika) */
   document.querySelectorAll("[data-btabs]").forEach(box => {
     const tabs = [...box.querySelectorAll("[role=tab]")], ind = box.querySelector(".btab-ind");
     const go = (t, push) => {

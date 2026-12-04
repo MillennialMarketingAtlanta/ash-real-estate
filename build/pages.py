@@ -109,7 +109,7 @@ def page_bodies(h):
       <p class="lede">From the charm of established Auburn neighborhoods to the growing communities surrounding Opelika, discover homes that complement the way you live and where you envision your next chapter.</p>
     </div>
     <!--IDX:quick-search-->
-    <form class="hs-form" action="search.html" method="get" role="search" data-remedi-skip>
+    <form class="hs-form" action="/search" method="get" role="search" data-remedi-skip>
       <label class="hs-q" for="q-loc"><span class="sr">City, neighborhood, ZIP or address</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
         <input id="q-loc" name="location" placeholder="City, neighborhood, ZIP or address" autocomplete="off"></label>
@@ -195,7 +195,7 @@ def page_bodies(h):
 <!--IDX:search-->
 <section class="filterbar" aria-label="Filter properties">
   <div class="wrap">
-    <form action="search.html" method="get" role="search" data-remedi-skip>{QS_FIELDS.replace('id="q-', 'id="s-').replace('for="q-', 'for="s-')}
+    <form action="/search" method="get" role="search" data-remedi-skip>{QS_FIELDS.replace('id="q-', 'id="s-').replace('for="q-', 'for="s-')}
       <div class="field"><label for="s-baths">Bathrooms</label><select id="s-baths" name="baths"><option value="">Any</option><option>2+</option><option>3+</option><option>4+</option></select></div>
       <button class="btn" type="submit" style="margin-left:22px">Update Results</button>
     </form>

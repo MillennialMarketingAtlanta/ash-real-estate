@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ashrealestatehome.com/</loc></url>
-  <url><loc>https://ashrealestatehome.com/search.html</loc></url>
-  <url><loc>https://ashrealestatehome.com/about.html</loc></url>
-  <url><loc>https://ashrealestatehome.com/agents.html</loc></url>
-  <url><loc>https://ashrealestatehome.com/services.html</loc></url>
-  <url><loc>https://ashrealestatehome.com/contact.html</loc></url>
-  <url><loc>https://ashrealestatehome.com/privacy.html</loc></url>
+  <url><loc>https://ashrealestatehome.com/search</loc></url>
+  <url><loc>https://ashrealestatehome.com/about</loc></url>
+  <url><loc>https://ashrealestatehome.com/agents</loc></url>
+  <url><loc>https://ashrealestatehome.com/services</loc></url>
+  <url><loc>https://ashrealestatehome.com/contact</loc></url>
+  <url><loc>https://ashrealestatehome.com/privacy</loc></url>
 </urlset>
