@@ -146,6 +146,7 @@
 
       try {
         if (typeof window.gtag === "function") window.gtag("event", "generate_lead", { form_name: form.dataset.crmForm });
+        (window.dataLayer = window.dataLayer || []).push({ event: "generate_lead", form_name: form.dataset.crmForm });
         /* Replace the form with a clear thank-you */
         const done = document.createElement("div");
         done.className = "form-done";
