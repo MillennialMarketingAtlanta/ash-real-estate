@@ -425,7 +425,7 @@ import datetime as _dt
 page("404.html", "Page Not Found | ASH Real Estate", "The page you were looking for could not be found.", "",
      f'''{pg_hero("Page Not Found", "The page you&rsquo;re looking for may have moved. Try one of these instead.", "Page Not Found")}
 <section class="band"><div class="wrap"><div class="actions"><a class="btn" href="index.html">Go to the Homepage</a> <a class="btn ghost" href="search.html">Search Homes</a> <a class="btn ghost" href="contact.html">Contact Us</a></div></div></section>''', noindex=True)
-_404 = (OUT / "404.html").read_text()
+_404 = clean_links((OUT / "404.html").read_text())
 # GitHub Pages serves 404.html at any missing address, so its files must load from the site root.
 _404 = _re.sub(r'(href|src)="(?!https?:|mailto:|tel:|#|/|data:)([^"]+)"', r'\1="/\2"', _404)
 (OUT / "404.html").write_text(_404)
