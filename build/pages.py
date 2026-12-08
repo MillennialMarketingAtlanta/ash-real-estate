@@ -11,7 +11,8 @@ TOWNS = ["Auburn", "Opelika", "Smiths Station", "Loachapoka", "Beauregard", "Sal
 
 def marquee():
     run = "".join(f'<span>{t}</span><i aria-hidden="true"></i>' for t in TOWNS)
-    return f'''<div class="marquee" aria-label="Areas we serve: {", ".join(TOWNS)}">
+    return f'''<p class="sr-only">Areas we serve: {", ".join(TOWNS)}</p>
+<div class="marquee">
   <div class="mq-track" aria-hidden="true"><div class="mq-run">{run}</div><div class="mq-run">{run}</div></div>
 </div>'''
 
@@ -36,7 +37,7 @@ def process():
     lists = ""
     for key, steps in STEPS.items():
         items = "".join(f'<li style="--i:{i}"><span class="n">{i + 1}</span><h3>{h}</h3><p>{p}</p></li>' for i, (h, p) in enumerate(steps))
-        lists += f'<ol class="hw-steps" id="steps-{key}" role="tabpanel" aria-labelledby="seg-{key}"{"" if key == "buy" else " hidden"}>{items}</ol>'
+        lists += f'<div id="steps-{key}" role="tabpanel" aria-labelledby="seg-{key}"{"" if key == "buy" else " hidden"}><ol class="hw-steps">{items}</ol></div>'
     return f'''<section class="band process" data-process>
   <div class="wrap">
     <div class="process-head">

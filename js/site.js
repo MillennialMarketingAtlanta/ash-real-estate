@@ -172,6 +172,10 @@
     const count = car.querySelector("[data-car-count]");
     if (!track || !bar || !thumb) return;
     const cards = track.children.length;
+    if (!track.id) track.id = "car-track-" + Math.random().toString(36).slice(2, 8);
+    bar.setAttribute("aria-controls", track.id);
+    bar.setAttribute("aria-valuemin", "0");
+    bar.setAttribute("aria-valuemax", "100");
     const update = () => {
       const max = track.scrollWidth - track.clientWidth;
       const frac = track.clientWidth / track.scrollWidth;
@@ -179,6 +183,7 @@
       const pos = max > 0 ? track.scrollLeft / max : 0;
       thumb.style.width = w + "%";
       thumb.style.left = pos * (100 - w) + "%";
+      bar.setAttribute("aria-valuenow", String(Math.round(pos * 100)));
       bar.style.display = max > 1 ? "" : "none";
       if (count) {
         const per = Math.max(1, Math.round(frac * cards));

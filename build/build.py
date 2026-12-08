@@ -57,10 +57,28 @@ COMMUNITIES = [
 ]
 
 
-def ph(file, note, ar=None, dark=False, alt=""):
+# Descriptive alt text for photos that carry no caption of their own (SEO and screen readers).
+ALT = {
+    "header-about.jpg": "A brick home entry with a wood front door and a lantern",
+    "header-agents.jpg": "A kitchen island with stools and a vase of greenery",
+    "header-contact.jpg": "A round dining table and upholstered chairs beside tall windows",
+    "header-search.jpg": "Navy double front doors framed by a lantern and a boxwood urn",
+    "header-services.jpg": "Two chairs and a side table on a covered front porch",
+    "services-buying.jpg": "A table lamp and magnolia stems on a side table",
+    "services-renting.jpg": "A round wood table with woven chairs beside a window",
+    "services-selling.jpg": "A linen sofa with a navy pillow and a knit throw",
+    "area-auburn.jpg": "Brick storefronts along a shaded downtown sidewalk",
+    "area-opelika.jpg": "A historic brick downtown with flower planters along the sidewalk",
+    "area-county.jpg": "A pasture with a white fence and tall pines at sunrise",
+}
+
+
+def ph(file, note, ar=None, dark=False, alt="", eager=False):
     style = f' style="--ar:{ar}"' if ar else ""
     cls = "ph dark" if dark else "ph"
-    return (f'<figure class="{cls}"{style}><img src="images/{file}" alt="{html.escape(alt)}" loading="lazy">'
+    alt = alt or ALT.get(file, "")
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<figure class="{cls}"{style}><img src="images/{file}" alt="{html.escape(alt)}" {load}>'
             '</figure>')
 
 
@@ -87,14 +105,14 @@ FOOTER = f'''<footer class="site-footer on-navy">
         <a class="brand" href="index.html" aria-label="ASH Real Estate home"><img src="img/ash-logo-ivory.svg" alt="ASH Real Estate" width="156" height="64"></a>
         <p>An independently owned real estate brokerage rooted in Auburn, Alabama, offering thoughtful representation and local expertise throughout Auburn, Opelika and the greater Lee County area.</p>
       </div>
-      <div><h4>Explore</h4><ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)}</ul></div>
-      <div><h4>Services</h4><ul>
+      <div><h2 class="ft-h">Explore</h2><ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)}</ul></div>
+      <div><h2 class="ft-h">Services</h2><ul>
         <li><a href="services.html#buying">Buying</a></li>
         <li><a href="services.html#selling">Selling</a></li>
         <li><a href="services.html#leasing">Leasing</a></li>
         <li><a href="services.html#new-construction">New Construction</a></li>
       </ul></div>
-      <div><h4>Office</h4><ul>
+      <div><h2 class="ft-h">Office</h2><ul>
         <li>{ADDRESS[0]}<br>{ADDRESS[1]}</li>
         <li><a href="tel:{PHONE_TEL}">{PHONE}</a></li>
         <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
@@ -112,7 +130,7 @@ FOOTER = f'''<footer class="site-footer on-navy">
 # Opening logo animation (homepage only). Plays once per browser session and never
 # for visitors who ask for reduced motion. Without JavaScript the overlay never shows.
 INTRO_HEAD = '<script>(function(){var seen=false;try{seen=!!sessionStorage.getItem("ashIntro")}catch(e){}if(!seen&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("intro-on")})()</script>\n'
-INTRO = '<div class="ash-intro" aria-hidden="true"><img src="img/ash-logo-ivory.svg" alt="" width="320" height="131"></div>\n'
+INTRO = '<div class="ash-intro" aria-hidden="true"><img src="img/ash-logo-ivory.svg" alt="" width="320" height="131" fetchpriority="high"></div>\n'
 
 
 def ga_tag():
@@ -122,7 +140,43 @@ def ga_tag():
             '<script>\n  window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag(\'js\', new Date());\n</script>\n')
 
 
-def page(file, title, desc, active, body):
+ORG_ID = f"{SITE}/#organization"
+ORG = {
+    "@type": "RealEstateAgent", "@id": ORG_ID, "name": "ASH Real Estate", "url": f"{SITE}/",
+    "logo": f"{SITE}/img/icon-512.png", "image": f"{SITE}/images/og-image.jpg",
+    "description": "An independently owned real estate brokerage rooted in Auburn, Alabama, offering thoughtful representation and local expertise throughout Auburn, Opelika and the greater Lee County area.",
+    "telephone": "+1-334-246-1646", "email": EMAIL,
+    "address": {"@type": "PostalAddress", "streetAddress": ADDRESS[0], "addressLocality": "Auburn",
+                "addressRegion": "AL", "postalCode": "36830", "addressCountry": "US"},
+    "areaServed": [{"@type": "City", "name": "Auburn, Alabama"}, {"@type": "City", "name": "Opelika, Alabama"},
+                   {"@type": "City", "name": "Smiths Station, Alabama"}, {"@type": "AdministrativeArea", "name": "Lee County, Alabama"}],
+    "knowsAbout": ["Home buying", "Home selling", "Residential leasing", "New construction homes"],
+    # Add the brokerage's social and directory profile URLs here as they go live (Google Business Profile, Facebook, Instagram).
+    "sameAs": [],
+}
+CRUMB_NAMES = {"search.html": "Search Properties", "services.html": "Services", "agents.html": "Our Agents",
+               "about.html": "About", "contact.html": "Contact", "privacy.html": "Privacy Policy"}
+
+
+def schema(file):
+    import json
+    graph = [dict(ORG, **({} if ORG["sameAs"] else {"sameAs": None}))]
+    graph[0] = {k: v for k, v in graph[0].items() if v is not None}
+    if file == "index.html":
+        graph.append({"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "ASH Real Estate", "publisher": {"@id": ORG_ID}})
+    if file in CRUMB_NAMES:
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": CRUMB_NAMES[file], "item": f"{SITE}/{file[:-5]}"}]})
+    if file == "agents.html":
+        for name, role, phone, tel, email in AGENTS:
+            slug = f"agent-{name.split()[0].lower()}-{name.split()[-1].lower()}.jpg"
+            graph.append({"@type": "Person", "name": name, "jobTitle": role, "telephone": tel, "email": email,
+                          "image": f"{SITE}/images/{slug}", "worksFor": {"@id": ORG_ID}})
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + '</script>\n'
+
+
+def page(file, title, desc, active, body, noindex=False):
     doc = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -130,9 +184,20 @@ def page(file, title, desc, active, body):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{html.escape(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ASH Real Estate">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="{SITE}/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ASH Real Estate, Auburn, Alabama">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{html.escape(desc)}">
+<meta name="twitter:image" content="{SITE}/images/og-image.jpg">
+<meta name="robots" content="{"noindex, follow" if noindex else "index, follow, max-image-preview:large"}">
 <meta property="og:url" content="{SITE}/{"" if file == "index.html" else file[:-5]}">
 <link rel="canonical" href="{SITE}/{"" if file == "index.html" else file[:-5]}">
 <meta name="theme-color" content="#071638">
@@ -141,7 +206,8 @@ def page(file, title, desc, active, body):
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
-{INTRO_HEAD if file == "index.html" else ""}</head>
+{'<link rel="preload" href="images/hero-poster.jpg" as="image" fetchpriority="high">' if file == "index.html" else ""}
+{"" if noindex else schema(file)}{INTRO_HEAD if file == "index.html" else ""}</head>
 <body{' class="home"' if file == "index.html" else ""}>
 {INTRO if file == "index.html" else ""}{header(active)}
 <main id="main">
@@ -150,7 +216,8 @@ def page(file, title, desc, active, body):
 {FOOTER}
 <script src="js/site.js"></script>
 <script src="https://www.remedire.com/api/public/leads.js?s=CXlGN7ZOtSt8bRguOPPU8zuK"
-  data-source="CXlGN7ZOtSt8bRguOPPU8zuK" async></script>
+  data-source="CXlGN7ZOtSt8bRguOPPU8zuK" async
+  onerror="var s=this;setTimeout(function(){var n=document.createElement('script');n.src=s.src;n.async=true;n.setAttribute('data-source',s.getAttribute('data-source'));document.body.appendChild(n)},30000)"></script>
 </body>
 </html>
 '''
@@ -173,7 +240,7 @@ AREAS = [
 def areas_section():
     items = "".join(f'''<li class="area{" on" if i == 0 else ""}" data-area="{k}">
         <h3><button type="button" aria-expanded="{"true" if i == 0 else "false"}" aria-controls="area-{k}">{n}</button></h3>
-        <div class="more" id="area-{k}"><div><figure class="area-ph"><img src="images/area-{k}.jpg" alt="" loading="lazy"></figure><p>{d}</p><a class="link" href="{u}">{b}</a></div></div></li>''' for i, (k, n, d, u, b) in enumerate(AREAS))
+        <div class="more" id="area-{k}"><div><figure class="area-ph"><img src="images/area-{k}.jpg" alt="{html.escape(ALT.get(f"area-{k}.jpg", ""))}" loading="lazy"></figure><p>{d}</p><a class="link" href="{u}">{b}</a></div></div></li>''' for i, (k, n, d, u, b) in enumerate(AREAS))
     return f'''<section class="band areas" id="areas">
   <div class="wrap areas-grid" data-areas>
     <div class="areas-copy">
@@ -205,7 +272,7 @@ def agent_card(i, name, role, phone, tel, email):
     pic = ph(slug, "Headshot.", alt=name).replace('</figure>', f'''<div class="over"><a href="tel:{tel}">{phone}</a><a href="mailto:{email}">{email}</a><a class="btn" href="mailto:{email}?subject=Inquiry%20for%20{first}">Get in Touch</a></div></figure>''', 1)
     return f'''<article class="agent">
   {pic}
-  <h3>{name}</h3><div class="role">{role}</div>
+  <h2>{name}</h2><div class="role">{role}</div>
   <div class="contact"><a href="tel:{tel}">{phone}</a><a href="mailto:{email}">{email}</a></div>
 </article>'''
 
@@ -217,7 +284,7 @@ def tiles():
 
 def pg_hero(title, lede, crumb, img=None, note=""):
     crumbs = f'<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span>{crumb}</nav>'
-    pic = ph(img, note, alt="") if img else ""
+    pic = ph(img, note, eager=True) if img else ""
     cls = "pg-hero" if img else "pg-hero plain"
     return f'''<section class="{cls}">
   <div class="txt">{crumbs}<h1>{title}</h1><p class="lede">{lede}</p></div>
@@ -251,23 +318,23 @@ sys.path.insert(0, str(OUT / "build"))
 from pages import page_bodies
 B = page_bodies(types.SimpleNamespace(**globals()))
 
-page("index.html", "ASH Real Estate | Homes for Sale in Auburn and Opelika, AL",
-     "ASH Real Estate is an independently owned brokerage rooted in Auburn, Alabama, guiding clients as they buy, sell and lease homes in Auburn, Opelika and Lee County.",
+page("index.html", "Auburn, AL Real Estate and Homes for Sale | ASH Real Estate",
+     "ASH Real Estate is an independent brokerage rooted in Auburn, Alabama, helping clients buy, sell and lease homes in Auburn, Opelika and Lee County.",
      "index.html", B["home"])
-page("search.html", "Search Properties | ASH Real Estate",
-     "Search homes for sale and lease in Auburn, Opelika and Lee County, Alabama with ASH Real Estate.",
+page("search.html", "Homes for Sale in Auburn and Opelika, AL | ASH Real Estate",
+     "Search homes for sale and lease in Auburn, Opelika, Smiths Station and across Lee County, Alabama, including new construction, with ASH Real Estate.",
      "search.html", B["search"])
-page("about.html", "About | ASH Real Estate",
-     "Meet ASH Real Estate, an independent residential brokerage serving Auburn, Opelika and Lee County, Alabama.",
+page("about.html", "About Our Auburn, AL Brokerage | ASH Real Estate",
+     "ASH Real Estate is an independently owned brokerage in Auburn, Alabama, built on relationships and local expertise across Auburn, Opelika and Lee County.",
      "about.html", B["about"])
-page("agents.html", "Our Agents | ASH Real Estate",
-     "Meet the real estate agents of ASH Real Estate in Auburn and Opelika, Alabama.",
+page("agents.html", "Real Estate Agents in Auburn, AL | ASH Real Estate",
+     "Meet the agents of ASH Real Estate and reach Kelly, Leisa, Brad, Mary or Laurie about buying, selling or leasing a home in Auburn, Opelika and Lee County.",
      "agents.html", B["agents"])
-page("services.html", "Services | ASH Real Estate",
-     "Buying, selling, leasing and new construction services from ASH Real Estate in Auburn and Opelika, Alabama.",
+page("services.html", "Buy, Sell or Lease a Home in Auburn, AL | ASH Real Estate",
+     "Buyer and seller representation, leasing and new construction guidance from ASH Real Estate in Auburn, Opelika and Lee County, Alabama.",
      "services.html", B["services"])
-page("contact.html", "Contact | ASH Real Estate",
-     "Contact ASH Real Estate in Auburn, Alabama to buy, sell, lease or buy new.",
+page("contact.html", "Contact ASH Real Estate | Auburn, AL Real Estate Office",
+     "Visit, call or message ASH Real Estate at 326 N. College Street in Auburn, Alabama. Call (334) 246-1646 about buying, selling or leasing a home.",
      "contact.html", B["contact"])
 
 # ---------------------------------------------------------------- PRIVACY
@@ -343,7 +410,7 @@ privacy = f'''
 </section>
 '''
 page("privacy.html", "Privacy Policy | ASH Real Estate",
-     "The ASH Real Estate privacy policy.", "", privacy)
+     "How ASH Real Estate collects, uses and protects the information you share through our website, forms and listing alerts.", "", privacy)
 
 print("built", sorted(p.name for p in OUT.glob("*.html")))
 
@@ -354,15 +421,23 @@ _PAGES = "index|search|about|agents|services|contact|privacy"
 def clean_links(doc):
     doc = _re.sub(r'href="index\.html', 'href="/', doc)
     return _re.sub(rf'href="({_PAGES})\.html', r'href="/\1', doc)
+import datetime as _dt
+page("404.html", "Page Not Found | ASH Real Estate", "The page you were looking for could not be found.", "",
+     f'''{pg_hero("Page Not Found", "The page you&rsquo;re looking for may have moved. Try one of these instead.", "Page Not Found")}
+<section class="band"><div class="wrap"><div class="actions"><a class="btn" href="index.html">Go to the Homepage</a> <a class="btn ghost" href="search.html">Search Homes</a> <a class="btn ghost" href="contact.html">Contact Us</a></div></div></section>''', noindex=True)
+_404 = (OUT / "404.html").read_text()
+# GitHub Pages serves 404.html at any missing address, so its files must load from the site root.
+_404 = _re.sub(r'(href|src)="(?!https?:|mailto:|tel:|#|/|data:)([^"]+)"', r'\1="/\2"', _404)
+(OUT / "404.html").write_text(_404)
 for _f in OUT.glob("*.html"):
-    if _f.name != "idx-wrapper.html":
+    if _f.name not in ("idx-wrapper.html", "404.html"):
         _f.write_text(clean_links(_f.read_text()))
 
 # ---------------------------------------------------------------- DOMAIN (GitHub Pages custom domain, sitemap, robots)
 (OUT / "CNAME").write_text("ashrealestatehome.com\n")
 _pages = ["", "search", "about", "agents", "services", "contact", "privacy"]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"  <url><loc>{SITE}/{u}</loc></url>\n" for u in _pages) + "</urlset>\n")
+    + "".join(f"  <url><loc>{SITE}/{u}</loc><lastmod>{_dt.date.today().isoformat()}</lastmod></url>\n" for u in _pages) + "</urlset>\n")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 
 # ---------------------------------------------------------------- IDX BROKER WRAPPER
