@@ -1127,10 +1127,11 @@ body:not(.home) .site-header :focus-visible{outline-color:var(--navy)}
 .idx-carousel .car-bar{display:none}
 .idx-carousel[data-on] .car-bar{display:block}
 /* Search page grid: rows flatten into one grid */
-#search-grid .IDX-showcaseRow{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px;width:100%!important;margin:0 0 40px!important}
+#search-grid .ash-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 28px}
+#search-grid [id^="IDX-showcaseGallery"][hidden]{display:none!important}
 #search-grid .IDX-showcasePrice{font-size:24px}
-@media(max-width:1380px){#search-grid .IDX-showcaseRow{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){#search-grid .IDX-showcaseRow{grid-template-columns:1fr}}
+@media(max-width:1380px){#search-grid .ash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#search-grid .ash-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){:is(#home-featured,#search-grid) .IDX-showcasePhoto{transition:none}#home-featured .IDX-showcaseRow{scroll-behavior:auto}}
 
 /* Search page: results header, area chips, grid of homes with the map beside it */

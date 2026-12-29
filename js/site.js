@@ -284,6 +284,14 @@
       if (!row) return false;
       decorateCards(box);
       if (car && !car.dataset.on) { car.dataset.on = "1"; setupCarousel(car, row); }
+      if (!car && !box.querySelector(".ash-grid")) {
+        /* search page: gather every card into one simple grid (the widget nests them in table rows) */
+        const grid = document.createElement("div");
+        grid.className = "ash-grid";
+        box.querySelectorAll(".IDX-showcaseCell").forEach(cell => grid.appendChild(cell));
+        const gal = box.querySelector('[id^="IDX-showcaseGallery"]');
+        if (gal) { gal.after(grid); gal.hidden = true; } else box.appendChild(grid);
+      }
       box.classList.add("loaded");
       return true;
     };
@@ -292,6 +300,13 @@
     mo.observe(box, { childList: true, subtree: true });
     setTimeout(() => mo.disconnect(), 20000);
   });
+
+  if (location.search.indexOf("mapdebug") > -1) setTimeout(() => {
+    const pre = document.createElement("pre"); pre.style.cssText = "white-space:pre-wrap;font-size:11px;padding:20px;background:#fff";
+    const m = document.getElementById("search-map");
+    pre.textContent = "idx:" + typeof window.idx + " L:" + typeof window.L + " jQuery:" + typeof window.jQuery + "\n" + (m ? m.innerHTML.replace(/<style[\s\S]*?<\/style>/g, "[style]").slice(0, 2500) : "no map");
+    document.querySelector(".res-head").before(pre);
+  }, 6000);
 
   /* Search page: area chips, heading and "see every listing" follow ?area= */
   const areaChips = document.querySelector(".area-chips");
