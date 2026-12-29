@@ -2,6 +2,7 @@
 Run: python3 build/build.py   (writes the .html files into the site root)
 Every output page is plain HTML, so the site deploys to GitHub Pages as-is."""
 import pathlib, html
+import datetime as _dt
 
 OUT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -121,7 +122,9 @@ FOOTER = f'''<footer class="site-footer on-navy">
     <div class="legal">
       <p>&copy; <span data-year>2026</span> ASH Real Estate. All rights reserved. <a href="privacy.html">Privacy Policy</a>.</p>
       <p class="eho">Equal Housing Opportunity</p>
-      <!-- IDX/MLS: the MLS's required attribution and disclaimer text goes here once the feed is connected. -->
+      <!--MLS-->
+      <p class="mls-note">© {_dt.date.today().year} Lee County MLS RETS (LCMLS-RETS). All rights reserved. The data relating to real estate for sale on this website comes in part from the Internet Data Exchange Program of LCMLS-RETS. Real estate listings held by IDX Brokerage firms other than ASH Real Estate are marked with the Internet Data Exchange logo or the Internet Data Exchange thumbnail logo and detailed information about them includes the name of the listing Brokers. Information provided is deemed reliable but not guaranteed.</p>
+      <!--/MLS-->
     </div>
   </div>
 </footer>'''
@@ -303,6 +306,20 @@ def carousel(items):
 </div>'''
 
 
+# ---------------------------------------------------------------- IDX BROKER LINKS
+IDX = "https://search.ashrealestatehome.com/idx"
+IDX_RES = IDX + "/results/listings?idxID=e279&pt=1"
+IDX_LINKS = {
+    "auburn": IDX_RES + "&ccz=city&city[]=2007&srt=newest",
+    "opelika": IDX_RES + "&ccz=city&city[]=34561&srt=newest",
+    "lee-county": IDX_RES + "&ccz=county&county[]=1408&srt=newest",
+    "new-construction": IDX_RES + "&a_subdivision[]=DAWSON+CORNER+VILLAS&a_subdivision[]=DICKSON+PLACE&a_subdivision[]=SWANN%27S+BRIDGE&srt=newest",
+    "map": IDX + "/map/mapsearch",
+    "advanced": IDX + "/search/advanced",
+    "address": IDX + "/search/address",
+    "listing-id": IDX + "/search/listingid",
+}
+
 QS_FIELDS = '''
   <div class="field"><label for="q-loc">Location</label><input id="q-loc" name="location" placeholder="City, neighborhood or ZIP" autocomplete="off"></div>
   <div class="field"><label for="q-price">Price</label><select id="q-price" name="price"><option value="">Any price</option><option>Under $400,000</option><option>$400,000 – $700,000</option><option>$700,000 – $1,000,000</option><option>$1,000,000+</option></select></div>
@@ -450,6 +467,7 @@ page("idx-wrapper.html", "Search Homes | ASH Real Estate",
      "search.html",
      '<div class="idx-main"><div class="wrap">\n<div id="idxStart"></div><div id="idxStop"></div>\n</div></div>')
 _w = clean_links((OUT / "idx-wrapper.html").read_text())
+_w = _re.sub(r'\s*<!--MLS-->.*?<!--/MLS-->', '', _w, flags=_re.S)
 _w = _re.sub(r'(href|src)="(?!https?:|mailto:|tel:|#|data:)([^"]+)"', lambda m: f'{m.group(1)}="{SITE}/{m.group(2).lstrip("/")}"', _w)
 _w = _w.replace('<link rel="stylesheet" href="' + SITE + '/css/site.css">',
                 '<link rel="stylesheet" href="' + SITE + '/css/site.css">\n<meta name="robots" content="noindex">')

@@ -80,6 +80,7 @@ def page_bodies(h):
     ph, listing, tiles, pg_hero, carousel = h.ph, h.listing, h.tiles, h.pg_hero, h.carousel
     LISTINGS, RESALE, AGENTS, agent_card = h.LISTINGS, h.RESALE, h.AGENTS, h.agent_card
     ALL = RESALE + LISTINGS
+    L = h.IDX_LINKS
     QS_FIELDS, QS_FILTERS, ADDRESS, PHONE, PHONE_TEL, EMAIL = h.QS_FIELDS, h.QS_FILTERS, h.ADDRESS, h.PHONE, h.PHONE_TEL, h.EMAIL
     areas_section = h.areas_section
 
@@ -120,7 +121,7 @@ def page_bodies(h):
     </form>
     <!--/IDX-->
     <nav class="hs-quick" aria-label="Popular searches"><span>Popular searches</span>
-      <a href="search.html#auburn">Auburn</a><a href="search.html#opelika">Opelika</a><a href="search.html#lee-county">Smiths Station and Lee County</a><a href="search.html#new-construction">New Construction</a><a href="search.html#for-lease">Homes for Lease</a>
+      <a href="{L['auburn']}">Auburn</a><a href="{L['opelika']}">Opelika</a><a href="{L['lee-county']}">Smiths Station and Lee County</a><a href="{L['new-construction']}">New Construction</a><a href="contact.html?interest=renting">Homes for Lease</a>
     </nav>
   </div>
 </section>
@@ -142,7 +143,7 @@ def page_bodies(h):
   <div class="wrap">
     <div class="head-row">
       <div class="head"><h2>Featured Properties</h2></div>
-      <a class="link" href="search.html">View All Properties</a>
+      <a class="link" href="{L['new-construction']}">View All Properties</a>
     </div>
     <!--IDX:featured-->
     {carousel("".join(listing(*l) for l in RESALE))}
@@ -170,25 +171,17 @@ def page_bodies(h):
 '''
 
     # ------------------------------------------------------------ SEARCH
-    def area_listings(pred):
-        cards = "".join(listing(*l) for l in pred[0] if pred[1](l))
-        if cards:
-            return f'<div class="grid-3">{cards}</div>'
-        return '<p class="notice">Listings for this search will appear here once the IDX feed is connected.</p>'
-
     BROWSE = [
-        ("auburn", "Auburn", (ALL, lambda l: l[3] == "Auburn")),
-        ("opelika", "Opelika", (ALL, lambda l: l[3] == "Opelika")),
-        ("lee-county", "Lee County", (ALL, lambda l: False)),
-        ("new-construction", "New Construction", (LISTINGS, lambda l: True)),
-        ("for-lease", "For Lease", (ALL, lambda l: False)),
+        ("auburn", "Auburn", "Homes for sale across Auburn, from established neighborhoods to new communities, newest listings first.", L["auburn"], "View Auburn Homes"),
+        ("opelika", "Opelika", "Homes for sale throughout Opelika, from the historic downtown streets to the growing communities around it.", L["opelika"], "View Opelika Homes"),
+        ("lee-county", "Lee County", "Every home for sale in Lee County, including Smiths Station, Loachapoka and the surrounding countryside.", L["lee-county"], "View Lee County Homes"),
+        ("new-construction", "New Construction", "Newly built homes in Dawson Corner, Dickson Place and Swann's Bridge, newest listings first.", L["new-construction"], "View New Construction"),
+        ("for-lease", "For Lease", "Lease listings aren't part of the MLS search. Tell us what you're looking for and an agent will send you homes that fit.", "contact.html?interest=renting", "Ask About Leasing"),
     ]
-    btabs = "".join(f'<button role="tab" id="bt-{k}" data-hash="{k}" aria-controls="bp-{k}" aria-selected="{"true" if i == 0 else "false"}"{"" if i == 0 else " tabindex=-1"}>{n}</button>' for i, (k, n, _) in enumerate(BROWSE))
+    btabs = "".join(f'<button role="tab" id="bt-{k}" data-hash="{k}" aria-controls="bp-{k}" aria-selected="{"true" if i == 0 else "false"}"{"" if i == 0 else " tabindex=-1"}>{n}</button>' for i, (k, n, *_) in enumerate(BROWSE))
     bpanels = "".join(f'''<div class="bpanel" role="tabpanel" id="bp-{k}" aria-labelledby="bt-{k}"{"" if i == 0 else " hidden"}>
-      <!--IDX:{k}-->
-      {area_listings(f)}
-      <!--/IDX-->
-    </div>''' for i, (k, n, f) in enumerate(BROWSE))
+      <div class="bpanel-go"><p class="lede">{d}</p><a class="btn" href="{u}">{b}</a></div>
+    </div>''' for i, (k, n, d, u, b) in enumerate(BROWSE))
 
     search = f'''
 {pg_hero("Search Properties", "Discover the possibilities of home across Auburn, Opelika and the surrounding communities.", "Search Properties", "header-search.jpg")}
@@ -204,13 +197,11 @@ def page_bodies(h):
 </section>
 <section class="band tight">
   <div class="wrap">
-    <p class="notice">The full MLS search loads here once the IDX feed is connected. Below is a preview of how featured listings will look.</p>
-    <div class="search-shell">
-      <div>
-        <div class="results-head"><strong style="font-weight:500">{len(ALL)} Featured Properties</strong></div>
-        <div class="grid-2">{"".join(listing(*l) for l in ALL)}</div>
-      </div>
-      <div class="map" aria-label="Map placeholder">Map view<br>The IDX map loads here.</div>
+    <div class="search-ways">
+      <a class="sway" href="{L['map']}"><strong>Map Search</strong><span>Draw an area or browse homes on the map.</span></a>
+      <a class="sway" href="{L['advanced']}"><strong>Advanced Search</strong><span>Filter by schools, lot size, year built and more.</span></a>
+      <a class="sway" href="{L['address']}"><strong>Search by Address</strong><span>Look up a specific property.</span></a>
+      <a class="sway" href="{L['listing-id']}"><strong>Search by MLS Number</strong><span>Go straight to a listing you've seen.</span></a>
     </div>
   </div>
 </section>
@@ -334,7 +325,7 @@ def page_bodies(h):
     <div class="head"><h2>New Construction</h2><span class="bar"></span>
       <p class="lede">Building or buying new is exciting, and there&rsquo;s a lot to consider. We represent you from the first community visit and contract through design selections and the final walkthrough. Nearby communities include:</p></div>
     <div class="grid-3">{tiles()}</div>
-    <div style="margin-top:36px"><a class="btn" href="search.html#new-construction">Browse New Construction Homes</a></div>
+    <div style="margin-top:36px"><a class="btn" href="{L['new-construction']}">Browse New Construction Homes</a></div>
   </div>
 </section>
 '''

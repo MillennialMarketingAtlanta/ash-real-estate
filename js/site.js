@@ -111,6 +111,48 @@
     if (interest && sel && [...sel.options].some(o => o.value === interest)) sel.value = interest;
   } catch (e) {}
 
+  /* IDX Broker pages (they share this script through the wrapper) */
+  if (location.hostname.indexOf("search.") === 0) {
+    const here = location.href.split(/[?#]/)[0];
+    document.querySelectorAll("#IDX-main nav a[href]").forEach(a => {
+      if (a.href.split(/[?#]/)[0] === here) a.setAttribute("aria-current", "page");
+    });
+    const fixPrivacy = () => document.querySelectorAll('a[href$="/privacy.html"]').forEach(a => { a.href = a.href.replace(/\.html$/, ""); });
+    fixPrivacy(); setTimeout(fixPrivacy, 1500);
+  }
+
+  /* Property search forms: send the filters to the live IDX Broker results */
+  const IDX_RES = "https://search.ashrealestatehome.com/idx/results/listings?idxID=e279";
+  const PLACES = [
+    [/smith/, "ccz=city&city[]=57686"],
+    [/opelika/, "ccz=city&city[]=34561"],
+    [/auburn/, "ccz=city&city[]=2007"],
+    [/dawson/, "a_subdivision[]=DAWSON+CORNER+VILLAS"],
+    [/dickson/, "a_subdivision[]=DICKSON+PLACE"],
+    [/swann/, "a_subdivision[]=SWANN%27S+BRIDGE"],
+  ];
+  document.querySelectorAll('form[role=search][action="/search"]').forEach(form => {
+    form.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const f = form.elements, val = (n) => (f[n] && f[n].value || "").trim();
+      const type = val("type").toLowerCase();
+      if (type === "for lease") { location.href = "/contact?interest=renting"; return; }
+      const q = [type.startsWith("land") ? "pt=7" : "pt=1"];
+      const loc = val("location").toLowerCase();
+      const zip = loc.match(/\b(3\d{4})\b/);
+      const place = PLACES.find(([re]) => re.test(loc));
+      q.push(zip ? "ccz=zipcode&zipcode[]=" + zip[1] : place ? place[1] : "ccz=county&county[]=1408");
+      const nums = val("price").replace(/,/g, "").match(/\d+/g) || [];
+      if (/under/i.test(val("price")) && nums[0]) q.push("hp=" + nums[0]);
+      else { if (nums[0]) q.push("lp=" + nums[0]); if (nums[1]) q.push("hp=" + nums[1]); }
+      const beds = parseInt(val("beds"), 10), baths = parseInt(val("baths"), 10);
+      if (beds) q.push("bd=" + beds);
+      if (baths) q.push("tb=" + baths);
+      q.push("srt=newest");
+      location.href = IDX_RES + "&" + q.join("&");
+    });
+  });
+
   /* Lead forms: check required fields first, in the capture phase on the document,
      so an incomplete form never reaches the CRM script (it also listens for submit). */
   document.addEventListener("submit", (ev) => {

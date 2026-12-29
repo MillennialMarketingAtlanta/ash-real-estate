@@ -156,3 +156,29 @@
 
 /* Map pins and accents */
 #IDX-main .IDX-mapPin, #IDX-main .IDX-badge { background: #071638; color: #F6F4EF; }
+
+/* Search tabs (Advanced Search, Listing ID, Address, Map Search) and the
+   Back to Results bar: ASH navy and ivory instead of IDX blue and gray.
+   site.js marks the tab for the current page with aria-current. */
+#IDX-main nav:not([aria-label="Page Navigation"]) a {
+  background: #F6F4EF !important;
+  color: #071638 !important;
+  border: 1px solid #071638 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+#IDX-main nav:not([aria-label="Page Navigation"]) a[aria-current],
+#IDX-main nav:not([aria-label="Page Navigation"]) a:hover,
+#IDX-main nav:not([aria-label="Page Navigation"]) a:focus-visible {
+  background: #071638 !important;
+  color: #F6F4EF !important;
+}
+#IDX-main nav:not([aria-label="Page Navigation"]) a * { color: inherit !important; }
+
+/* Price-change badges on result cards */
+#IDX-main [title^="Price down"], #IDX-main [title^="Price up"] {
+  background: #071638 !important;
+  color: #F6F4EF !important;
+  border-radius: 0 !important;
+}
