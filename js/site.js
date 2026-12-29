@@ -121,6 +121,23 @@
     fixPrivacy(); setTimeout(fixPrivacy, 1500);
   }
 
+  /* TEMP: class map of IDX pages (#ashdebug) */
+  if (location.hash === "#ashdebug") window.addEventListener("load", () => setTimeout(() => {
+    const out = [];
+    const walk = (el, d) => {
+      if (d > 11 || out.length > 700) return;
+      if (["SCRIPT","STYLE","SVG","PATH","OPTION","BR","NOSCRIPT"].includes(el.tagName.toUpperCase())) return;
+      const c = (typeof el.className === "string" && el.className.trim()) ? "." + el.className.trim().split(/\s+/).join(".") : "";
+      const t = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent.trim()).join(" ").slice(0, 22);
+      if (el.id || c || t) out.push(d + " " + el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + c + (t ? " «" + t + "»" : ""));
+      [...el.children].forEach(ch => walk(ch, d + 1));
+    };
+    walk(document.querySelector("#IDX-main") || document.body, 0);
+    const pre = document.createElement("pre"); pre.id = "ashdebug";
+    pre.textContent = "ASHDUMP\n" + out.join("\n");
+    document.body.prepend(pre);
+  }, 2500));
+
   /* Property search forms: send the filters to the live IDX Broker results */
   const IDX_RES = "https://search.ashrealestatehome.com/idx/results/listings?idxID=e279";
   const PLACES = [
