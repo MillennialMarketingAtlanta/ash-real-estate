@@ -121,23 +121,6 @@
     fixPrivacy(); setTimeout(fixPrivacy, 1500);
   }
 
-  /* TEMP: structure dump for styling IDX pages (#ashdebug) */
-  if (location.hash === "#ashdebug") {
-    const out = [];
-    const walk = (el, d) => {
-      if (d > 9 || out.length > 900) return;
-      const c = (el.className && typeof el.className === "string") ? "." + el.className.trim().split(/\s+/).join(".") : "";
-      const t = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent.trim()).join(" ").slice(0, 40);
-      out.push("  ".repeat(d) + el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + c + (t ? " «" + t + "»" : ""));
-      [...el.children].forEach(ch => walk(ch, d + 1));
-    };
-    const root = document.querySelector("#IDX-main") || document.body;
-    walk(root, 0);
-    const pre = document.createElement("pre");
-    pre.id = "ashdebug"; pre.textContent = out.join("\n");
-    document.body.prepend(pre);
-  }
-
   /* Property search forms: send the filters to the live IDX Broker results */
   const IDX_RES = "https://search.ashrealestatehome.com/idx/results/listings?idxID=e279";
   const PLACES = [
@@ -224,8 +207,7 @@
 
 
   /* Featured listings: draggable scroll bar under the cards */
-  document.querySelectorAll("[data-carousel]").forEach(car => {
-    const track = car.querySelector(".car-track");
+  const setupCarousel = (car, track) => {
     const bar = car.querySelector(".car-bar");
     const thumb = car.querySelector(".car-thumb");
     const count = car.querySelector("[data-car-count]");
@@ -278,7 +260,55 @@
     track.addEventListener("scroll", update, { passive: true });
     const ro = new ResizeObserver(update); ro.observe(track);
     update();
+  };
+  document.querySelectorAll("[data-carousel]").forEach(car => setupCarousel(car, car.querySelector(".car-track")));
+
+  /* IDX Showcase widgets (homepage featured, search grid): add a View Home button to each card,
+     and turn the homepage row into the draggable carousel once the widget has drawn it */
+  const decorateCards = box => {
+    box.querySelectorAll(".IDX-showcaseContainer").forEach(c => {
+      if (c.querySelector(".ash-view")) return;
+      const link = c.querySelector("a.IDX-showcaseLink");
+      if (!link) return;
+      const addr = (c.querySelector(".IDX-showcaseAddress")?.textContent || "").trim();
+      const a = document.createElement("a");
+      a.className = "ash-view"; a.href = link.href; a.textContent = "View Home";
+      if (addr) a.setAttribute("aria-label", "View " + addr);
+      c.appendChild(a);
+    });
+  };
+  document.querySelectorAll(".idx-cards").forEach(box => {
+    const car = box.closest("[data-idx-carousel]");
+    const ready = () => {
+      const row = box.querySelector(".IDX-showcaseRow");
+      if (!row) return false;
+      decorateCards(box);
+      if (car && !car.dataset.on) { car.dataset.on = "1"; setupCarousel(car, row); }
+      box.classList.add("loaded");
+      return true;
+    };
+    if (ready()) return;
+    const mo = new MutationObserver(() => { if (ready()) mo.disconnect(); });
+    mo.observe(box, { childList: true, subtree: true });
+    setTimeout(() => mo.disconnect(), 20000);
   });
+
+  /* Search page: area chips, heading and "see every listing" follow ?area= */
+  const areaChips = document.querySelector(".area-chips");
+  if (areaChips) {
+    let key = new URLSearchParams(location.search).get("area") || "all";
+    if (key === "lee-county") key = "all";
+    const chip = areaChips.querySelector('[data-area="' + key + '"]') || areaChips.querySelector('[data-area="all"]');
+    chip.setAttribute("aria-current", "page");
+    const AREA = {
+      all: ["Homes for Sale in Lee County", "https://search.ashrealestatehome.com/idx/results/listings?idxID=e279&pt=1&ccz=county&county[]=1408&srt=newest"],
+      auburn: ["Homes for Sale in Auburn", "https://search.ashrealestatehome.com/idx/results/listings?idxID=e279&pt=1&ccz=city&city[]=2007&srt=newest"],
+      opelika: ["Homes for Sale in Opelika", "https://search.ashrealestatehome.com/idx/results/listings?idxID=e279&pt=1&ccz=city&city[]=34561&srt=newest"],
+      "new-construction": ["New Construction Homes", "https://search.ashrealestatehome.com/idx/results/listings?idxID=e279&pt=1&a_subdivision[]=DAWSON+CORNER+VILLAS&a_subdivision[]=DICKSON+PLACE&a_subdivision[]=SWANN%27S+BRIDGE&srt=newest"],
+    }[chip.dataset.area];
+    const t = document.querySelector("[data-area-title]"); if (t && AREA) t.textContent = AREA[0];
+    const all = document.querySelector("[data-area-all]"); if (all && AREA) all.href = AREA[1];
+  }
 
   /* Hero video: respect reduced-motion preferences */
   const vid = document.querySelector(".hero video");

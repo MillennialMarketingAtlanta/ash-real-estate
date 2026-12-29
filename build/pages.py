@@ -121,7 +121,7 @@ def page_bodies(h):
     </form>
     <!--/IDX-->
     <nav class="hs-quick" aria-label="Popular searches"><span>Popular searches</span>
-      <a href="{L['auburn']}">Auburn</a><a href="{L['opelika']}">Opelika</a><a href="{L['lee-county']}">Smiths Station and Lee County</a><a href="{L['new-construction']}">New Construction</a><a href="contact.html?interest=renting">Homes for Lease</a>
+      <a href="{h.search_url('auburn')}">Auburn</a><a href="{h.search_url('opelika')}">Opelika</a><a href="{h.search_url('all')}">Smiths Station and Lee County</a><a href="{h.search_url('new-construction')}">New Construction</a><a href="contact.html?interest=renting">Homes for Lease</a>
     </nav>
   </div>
 </section>
@@ -143,12 +143,15 @@ def page_bodies(h):
   <div class="wrap">
     <div class="head-row">
       <div class="head"><h2>Featured Properties</h2></div>
-      <a class="link" href="{L['new-construction']}">View All Properties</a>
+      <a class="link" href="/search#results">View All Properties</a>
     </div>
-    <!--IDX:featured  IDX Broker Showcase widget 15682: the 5 newest listings in Dawson Corner, Dickson Place and Swann's Bridge-->
-    <div class="idx-featured">
-      <script charset="UTF-8" type="text/javascript" id="idxwidgetsrc-15682" src="https://search.ashrealestatehome.com/idx/customshowcasejs.php?widgetid=15682"></script>
-      <noscript><p><a class="link" href="{L['new-construction']}">See the newest homes in Dawson Corner, Dickson Place and Swann's Bridge</a></p></noscript>
+    <!--IDX:featured  IDX Broker Showcase widget 15682: the 5 newest active listings in Dawson Corner, Dickson Place and Swann's Bridge-->
+    <div class="carousel idx-carousel" data-idx-carousel>
+      <div class="idx-cards" id="home-featured">
+        <script charset="UTF-8" type="text/javascript" id="idxwidgetsrc-15682" src="https://search.ashrealestatehome.com/idx/customshowcasejs.php?widgetid=15682"></script>
+        <noscript><p><a class="link" href="{L['new-construction']}">See the newest homes in Dawson Corner, Dickson Place and Swann's Bridge</a></p></noscript>
+      </div>
+      <div class="car-bar" role="scrollbar" tabindex="0" aria-label="Scroll featured properties" aria-orientation="horizontal"><div class="car-thumb"></div></div>
     </div>
     <!--/IDX-->
   </div>
@@ -174,18 +177,8 @@ def page_bodies(h):
 '''
 
     # ------------------------------------------------------------ SEARCH
-    BROWSE = [
-        ("auburn", "Auburn", "Homes for sale across Auburn, from established neighborhoods to new communities, newest listings first.", L["auburn"], "View Auburn Homes"),
-        ("opelika", "Opelika", "Homes for sale throughout Opelika, from the historic downtown streets to the growing communities around it.", L["opelika"], "View Opelika Homes"),
-        ("lee-county", "Lee County", "Every home for sale in Lee County, including Smiths Station, Loachapoka and the surrounding countryside.", L["lee-county"], "View Lee County Homes"),
-        ("new-construction", "New Construction", "Newly built homes in Dawson Corner, Dickson Place and Swann's Bridge, newest listings first.", L["new-construction"], "View New Construction"),
-        ("for-lease", "For Lease", "Lease listings aren't part of the MLS search. Tell us what you're looking for and an agent will send you homes that fit.", "contact.html?interest=renting", "Ask About Leasing"),
-    ]
-    btabs = "".join(f'<button role="tab" id="bt-{k}" data-hash="{k}" aria-controls="bp-{k}" aria-selected="{"true" if i == 0 else "false"}"{"" if i == 0 else " tabindex=-1"}>{n}</button>' for i, (k, n, *_) in enumerate(BROWSE))
-    bpanels = "".join(f'''<div class="bpanel" role="tabpanel" id="bp-{k}" aria-labelledby="bt-{k}"{"" if i == 0 else " hidden"}>
-      <div class="bpanel-go"><p class="lede">{d}</p><a class="btn" href="{u}">{b}</a></div>
-    </div>''' for i, (k, n, d, u, b) in enumerate(BROWSE))
-
+    chips = "".join(f'<a href="{h.search_url(k)}" data-area="{k}">{label}</a>' for k, label, *_ in h.SEARCH_AREAS)
+    areas_js = "{" + ",".join(f'"{k}":{w}' for k, _, _, w, _ in h.SEARCH_AREAS) + ',"lee-county":15683}'
     search = f'''
 {pg_hero("Search Properties", "Discover the possibilities of home across Auburn, Opelika and the surrounding communities.", "Search Properties", "header-search.jpg")}
 <div id="idx-search" data-idx-slot>
@@ -198,24 +191,36 @@ def page_bodies(h):
     </form>
   </div>
 </section>
-<section class="band tight">
-  <div class="wrap">
+<!--/IDX-->
+</div>
+<section class="results" id="results">
+  <div class="wrap res-wrap">
+    <div class="res-head">
+      <div>
+        <h2 data-area-title>Homes for Sale in Lee County</h2>
+        <p class="res-sub">Active listings, newest first. Select a home for photos and details.</p>
+      </div>
+      <nav class="area-chips" aria-label="Choose an area">{chips}<a href="/contact?interest=renting">For Lease</a></nav>
+    </div>
+    <div class="res-shell">
+      <div class="res-list">
+        <div class="idx-cards" id="search-grid" aria-live="polite">
+          <script>(function(){{var A={areas_js},k=(new URLSearchParams(location.search).get("area")||"all");if(!A[k])k="all";document.write('<script charset="UTF-8" type="text/javascript" id="idxwidgetsrc-'+A[k]+'" src="https://search.ashrealestatehome.com/idx/customshowcasejs.php?widgetid='+A[k]+'"><\\/script>');}})();</script>
+          <noscript><p><a class="link" href="{L['lee-county']}">See every home for sale in Lee County</a></p></noscript>
+        </div>
+        <div class="res-more"><a class="btn ghost" data-area-all href="{L['lee-county']}">See Every Listing</a></div>
+      </div>
+      <aside class="res-map" aria-label="Map of homes for sale">
+        <div id="search-map">
+          <script charset="UTF-8" type="text/javascript" id="idxwidgetsrc-3875" src="https://search.ashrealestatehome.com/idx/mapwidgetjs.php?widgetid=3875"></script>
+        </div>
+      </aside>
+    </div>
     <div class="search-ways">
       <a class="sway" href="{L['map']}"><strong>Map Search</strong><span>Draw an area or browse homes on the map.</span></a>
       <a class="sway" href="{L['advanced']}"><strong>Advanced Search</strong><span>Filter by subdivision, lot size, year built and more.</span></a>
       <a class="sway" href="{L['address']}"><strong>Search by Address</strong><span>Look up a specific property.</span></a>
       <a class="sway" href="{L['listing-id']}"><strong>Search by MLS Number</strong><span>Go straight to a listing you've seen.</span></a>
-    </div>
-  </div>
-</section>
-<!--/IDX-->
-</div>
-<section class="band on-white browse" id="browse">
-  <div class="wrap">
-    <div class="head-row"><div class="head"><h2>Browse by Area</h2></div></div>
-    <div class="btabs" data-btabs>
-      <div class="btab-list" role="tablist" aria-label="Browse by area">{btabs}<span class="btab-ind" aria-hidden="true"></span></div>
-      {bpanels}
     </div>
   </div>
 </section>
@@ -328,7 +333,7 @@ def page_bodies(h):
     <div class="head"><h2>New Construction</h2><span class="bar"></span>
       <p class="lede">Building or buying new is exciting, and there&rsquo;s a lot to consider. We represent you from the first community visit and contract through design selections and the final walkthrough. Nearby communities include:</p></div>
     <div class="grid-3">{tiles()}</div>
-    <div style="margin-top:36px"><a class="btn" href="{L['new-construction']}">Browse New Construction Homes</a></div>
+    <div style="margin-top:36px"><a class="btn" href="{h.search_url('new-construction')}">Browse New Construction Homes</a></div>
   </div>
 </section>
 '''

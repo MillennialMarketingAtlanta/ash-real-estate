@@ -1068,7 +1068,7 @@ body:not(.home) .site-header :focus-visible{outline-color:var(--navy)}
 /* Search tabs (Advanced Search, Listing ID, Address, Map Search) and the
    Back to Results bar: ASH navy and ivory instead of IDX blue and gray.
    site.js marks the tab for the current page with aria-current. */
-#IDX-main nav:not([aria-label="Page Navigation"]) a {
+#IDX-main nav:not([aria-label="Page Navigation"]):not(:has(a[href*="/idx/results/"])) a {
   background: #F6F4EF !important;
   color: #071638 !important;
   border: 1px solid #071638 !important;
@@ -1076,9 +1076,9 @@ body:not(.home) .site-header :focus-visible{outline-color:var(--navy)}
   box-shadow: none !important;
   text-shadow: none !important;
 }
-#IDX-main nav:not([aria-label="Page Navigation"]) a[aria-current],
-#IDX-main nav:not([aria-label="Page Navigation"]) a:hover,
-#IDX-main nav:not([aria-label="Page Navigation"]) a:focus-visible {
+#IDX-main nav:not([aria-label="Page Navigation"]):not(:has(a[href*="/idx/results/"])) a[aria-current],
+#IDX-main nav:not([aria-label="Page Navigation"]):not(:has(a[href*="/idx/results/"])) a:hover,
+#IDX-main nav:not([aria-label="Page Navigation"]):not(:has(a[href*="/idx/results/"])) a:focus-visible {
   background: #071638 !important;
   color: #F6F4EF !important;
 }
@@ -1091,31 +1091,91 @@ body:not(.home) .site-header :focus-visible{outline-color:var(--navy)}
   border-radius: 0 !important;
 }
 
-/* v35 Homepage featured listings: IDX Broker Showcase widget restyled as ASH cards.
-   Widget markup: #IDX-showcaseGallery-N > .IDX-showcaseRow > .IDX-showcaseCell > .IDX-showcaseContainer >
-   a.IDX-showcaseLink > img.IDX-showcasePhoto, then .IDX-showcaseAddress, .IDX-showcaseCityStateZip, .IDX-showcasePrice,
-   .IDX-showcaseBeds, .IDX-showcaseBaths, .IDX-showcaseStatus (plus fields kept hidden). */
-.idx-featured{min-height:240px}
-.idx-featured #IDX-showcaseGallery-15682{display:block!important;width:100%!important;margin:0!important;border-spacing:0!important;font-size:16px!important}
-.idx-featured #IDX-showcaseGallery-15682 .IDX-showcaseRow{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;width:100%!important;margin:0!important}
-.idx-featured #IDX-showcaseGallery-15682 .IDX-showcaseCell{display:block!important;width:auto!important;min-width:0!important;height:auto!important;margin:0!important;padding:0!important}
-.idx-featured #IDX-showcaseGallery-15682 .IDX-showcaseContainer{display:flex!important;flex-wrap:wrap;align-items:baseline;height:auto!important;border:0!important;box-shadow:none!important;padding:0!important;background:none!important;position:relative}
-.idx-featured #IDX-showcaseGallery-15682 .IDX-showcaseContainer > *{flex:0 0 100%;text-align:left!important;margin:0!important}
-.idx-featured #IDX-showcaseGallery-15682 .IDX-showcaseLink{order:0;display:block!important;position:relative!important;height:auto!important;padding-top:75%!important;overflow:hidden;background:var(--stone-soft);margin:0 0 16px!important;font-size:0}
-.idx-featured #IDX-showcaseGallery-15682 .IDX-showcaseLink:before{display:none!important}
-.idx-featured #IDX-showcaseGallery-15682 .IDX-showcasePhoto{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover;margin:0!important;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.idx-featured #IDX-showcaseGallery-15682 .IDX-showcaseCell:hover .IDX-showcasePhoto{transform:scale(1.03)}
-.idx-featured #IDX-showcaseGallery-15682 .IDX-showcasePrice{order:1;font-family:var(--serif);font-size:26px;line-height:1.2;color:var(--navy);margin-bottom:6px!important}
-.idx-featured #IDX-showcaseGallery-15682 .IDX-showcaseAddress{order:2;font-family:var(--sans);font-size:16px;line-height:1.45;color:var(--navy)}
-.idx-featured #IDX-showcaseGallery-15682 .IDX-showcaseCityStateZip{order:3;font-family:var(--sans);font-size:15px;line-height:1.45;color:var(--slate);margin-bottom:10px!important}
-.idx-featured #IDX-showcaseGallery-15682 .IDX-showcaseBeds,.idx-featured #IDX-showcaseGallery-15682 .IDX-showcaseBaths{order:4;display:block!important;flex:0 0 auto;font-family:var(--sans);font-size:14px;color:var(--slate);padding-top:10px!important;border-top:1px solid var(--line)}
-.idx-featured #IDX-showcaseGallery-15682 .IDX-showcaseBeds{padding-right:16px!important}
-.idx-featured #IDX-showcaseGallery-15682 .IDX-showcaseBaths{flex:1 1 auto}
-.idx-featured #IDX-showcaseGallery-15682 .IDX-showcaseStatus{display:block!important;position:absolute;top:12px;left:12px;flex:none;width:auto!important;z-index:1;background:var(--navy);color:var(--ivory);font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.04em;padding:5px 10px!important;pointer-events:none}
-.idx-featured #IDX-showcaseGallery-15682 .IDX-showcaseListingID,.idx-featured #IDX-showcaseGallery-15682 .IDX-showcaseFull,.idx-featured #IDX-showcaseGallery-15682 .IDX-showcasePartial,.idx-featured #IDX-showcaseGallery-15682 .IDX-showcaseRemarks,.idx-featured #IDX-showcaseGallery-15682 .IDX-showcaseStateAbrv,.idx-featured #IDX-showcaseGallery-15682 .IDX-showcaseDisclaimerLink{display:none!important}
-@media(max-width:1100px){
-  .idx-featured #IDX-showcaseGallery-15682 .IDX-showcaseRow{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(260px,38%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px!important;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--navy) var(--line)}
-  .idx-featured #IDX-showcaseGallery-15682 .IDX-showcaseCell{scroll-snap-align:start}
+
+
+/* v36 IDX Broker Showcase widgets as ASH listing cards: homepage featured carousel (#home-featured) and the
+   search page grid (#search-grid). Widget markup: #IDX-showcaseGallery-N > .IDX-showcaseRow > .IDX-showcaseCell >
+   .IDX-showcaseContainer > a.IDX-showcaseLink > img.IDX-showcasePhoto, .IDX-showcaseAddress, .IDX-showcaseCityStateZip,
+   .IDX-showcasePrice, .IDX-showcaseBeds, .IDX-showcaseBaths, .IDX-showcaseStatus; site.js adds a.ash-view.
+   The widget ships ID-scoped rules, some !important, so these use an ID in :is() to outrank them. */
+.idx-cards{min-height:260px}
+.idx-cards.loaded{min-height:0}
+:is(#home-featured,#search-grid) [id^="IDX-showcaseGallery"]{display:block!important;width:100%!important;margin:0!important;border-spacing:0!important;font-size:16px!important;table-layout:auto!important}
+:is(#home-featured,#search-grid) .IDX-showcaseCell{display:block!important;width:auto!important;min-width:0!important;height:auto!important;margin:0!important;padding:0!important}
+:is(#home-featured,#search-grid) .IDX-showcaseContainer{display:flex!important;flex-wrap:wrap;align-items:baseline;height:100%!important;border:0!important;box-shadow:none!important;padding:0!important;background:none!important;position:relative}
+:is(#home-featured,#search-grid) .IDX-showcaseContainer > *{flex:0 0 100%;text-align:left!important;margin:0!important}
+:is(#home-featured,#search-grid) .IDX-showcaseLink{order:0;display:block!important;position:relative!important;height:auto!important;width:100%!important;padding-top:72%!important;overflow:hidden;background:var(--stone-soft);margin:0 0 16px!important;font-size:0}
+:is(#home-featured,#search-grid) .IDX-showcaseLink:before{display:none!important}
+:is(#home-featured,#search-grid) .IDX-showcasePhoto{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover;margin:0!important;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+:is(#home-featured,#search-grid) .IDX-showcaseContainer:hover .IDX-showcasePhoto{transform:scale(1.03)}
+:is(#home-featured,#search-grid) .IDX-showcasePrice{order:1;font-family:var(--serif);font-size:26px;line-height:1.2;color:var(--navy);margin-bottom:6px!important}
+:is(#home-featured,#search-grid) .IDX-showcaseAddress{order:2;font-family:var(--sans);font-size:16px;line-height:1.45;color:var(--navy);text-transform:capitalize}
+:is(#home-featured,#search-grid) .IDX-showcaseCityStateZip{order:3;font-family:var(--sans);font-size:15px;line-height:1.45;color:var(--slate);margin-bottom:10px!important}
+:is(#home-featured,#search-grid) .IDX-showcaseBeds,:is(#home-featured,#search-grid) .IDX-showcaseBaths{order:4;display:block!important;flex:0 0 auto;font-family:var(--sans);font-size:14px;color:var(--slate);padding-top:10px!important;border-top:1px solid var(--line)}
+:is(#home-featured,#search-grid) .IDX-showcaseBeds{padding-right:16px!important}
+:is(#home-featured,#search-grid) .IDX-showcaseBaths{flex:1 1 auto}
+:is(#home-featured,#search-grid) .IDX-showcaseStatus{display:block!important;position:absolute;top:12px;left:12px;flex:none;width:auto!important;z-index:1;background:var(--navy);color:var(--ivory);font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.04em;padding:5px 10px!important;pointer-events:none}
+:is(#home-featured,#search-grid) :is(.IDX-showcaseListingID,.IDX-showcaseFull,.IDX-showcasePartial,.IDX-showcaseRemarks,.IDX-showcaseStateAbrv,.IDX-showcaseDisclaimerLink){display:none!important}
+:is(#home-featured,#search-grid) .ash-view{order:5;flex:0 0 auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:42px;padding:0 20px;margin-top:16px!important;border:1px solid var(--navy);color:var(--navy);background:transparent;font:500 14px/1 var(--sans);letter-spacing:.04em;text-decoration:none;transition:background .2s,color .2s}
+:is(#home-featured,#search-grid) .ash-view:hover,:is(#home-featured,#search-grid) .ash-view:focus-visible{background:var(--navy);color:var(--ivory)}
+/* Homepage: one row that scrolls sideways, three cards across on desktop, driven by the draggable bar under it */
+#home-featured .IDX-showcaseRow{display:grid!important;grid-auto-flow:column;grid-auto-columns:calc((100% - 64px)/3);gap:32px;width:100%!important;margin:0!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+#home-featured .IDX-showcaseRow::-webkit-scrollbar{display:none}
+#home-featured .IDX-showcaseCell{scroll-snap-align:start}
+@media(max-width:960px){#home-featured .IDX-showcaseRow{grid-auto-columns:calc((100% - 24px)/2);gap:24px}}
+@media(max-width:600px){#home-featured .IDX-showcaseRow{grid-auto-columns:86%;gap:16px}}
+.idx-carousel .car-bar{display:none}
+.idx-carousel[data-on] .car-bar{display:block}
+/* Search page grid: rows flatten into one grid */
+#search-grid [id^="IDX-showcaseGallery"]{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px}
+#search-grid .IDX-showcaseRow{display:contents!important}
+#search-grid .IDX-showcasePrice{font-size:24px}
+@media(max-width:1380px){#search-grid [id^="IDX-showcaseGallery"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#search-grid [id^="IDX-showcaseGallery"]{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){:is(#home-featured,#search-grid) .IDX-showcasePhoto{transition:none}#home-featured .IDX-showcaseRow{scroll-behavior:auto}}
+
+/* Search page: results header, area chips, grid of homes with the map beside it */
+.results{padding:clamp(40px,4vw,64px) 0 clamp(64px,6vw,96px);background:var(--white)}
+.res-wrap{max-width:none}
+.res-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;padding-bottom:24px;margin-bottom:32px;border-bottom:1px solid var(--line)}
+.res-head h2{font-size:clamp(28px,2.6vw,38px)}
+.res-sub{margin:8px 0 0;color:var(--slate);font-size:15px}
+.area-chips{display:flex;flex-wrap:wrap;gap:8px}
+.area-chips a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--line);color:var(--navy);text-decoration:none;font-size:14px;letter-spacing:.03em;transition:border-color .2s,background .2s,color .2s}
+.area-chips a:hover{border-color:var(--navy)}
+.area-chips a[aria-current]{background:var(--navy);border-color:var(--navy);color:var(--ivory)}
+.res-shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,38%);gap:36px;align-items:start}
+.res-map{position:sticky;top:calc(var(--header-h) + 100px);height:calc(100vh - var(--header-h) - 124px);min-height:420px;background:var(--stone-soft);border:1px solid var(--line);overflow:hidden}
+#search-map,#search-map>div,#search-map [id^="IDX-mapControlContainer"],#search-map [id^="IDX-mapContainer"],#search-map [id^="IDX-mapWidget"]{width:100%!important;height:100%!important;max-width:none!important}
+#search-map [id^="IDX-mapHeader"]{display:none!important}
+.res-more{margin-top:48px;text-align:center}
+.results .search-ways{margin-top:clamp(56px,5vw,80px)}
+@media(max-width:1000px){
+  .res-shell{grid-template-columns:1fr}
+  .res-map{order:-1;position:relative;top:0;height:min(60vh,420px);min-height:300px}
 }
-@media(max-width:600px){.idx-featured #IDX-showcaseGallery-15682 .IDX-showcaseRow{grid-auto-columns:82%}}
-@media(prefers-reduced-motion:reduce){.idx-featured #IDX-showcaseGallery-15682 .IDX-showcasePhoto{transition:none}}
+
+/* IDX listing detail page: ASH type and colors in place of IDX gray, blue and pills */
+#IDX-main:has(a[href="#saveProperty"]) nav:has(a[href*="/idx/results/"]){background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;padding:0 0 14px!important;margin-bottom:28px!important;box-shadow:none!important}
+#IDX-main:has(a[href="#saveProperty"]) nav:has(a[href*="/idx/results/"]) *{background:transparent!important;box-shadow:none!important}
+#IDX-main:has(a[href="#saveProperty"]) nav:has(a[href*="/idx/results/"]) a{border:0!important;border-radius:0!important;padding:6px 0!important;margin:0 14px 0 0!important;color:var(--navy)!important;font:500 13px/1.4 var(--sans)!important;letter-spacing:.06em!important;text-transform:uppercase;text-decoration:none!important;min-height:0!important;width:auto!important}
+#IDX-main:has(a[href="#saveProperty"]) nav:has(a[href*="/idx/results/"]) a:hover{text-decoration:underline!important;text-underline-offset:4px}
+#IDX-main:has(a[href="#saveProperty"]) nav:has(a[href*="/idx/results/"]) svg,#IDX-main:has(a[href="#saveProperty"]) nav:has(a[href*="/idx/results/"]) img{width:14px!important;height:14px!important;fill:currentColor;color:var(--navy)}
+#IDX-main:has(a[href="#saveProperty"]) header{background:transparent!important;border:0!important;padding:0 0 24px!important;margin:0 0 28px!important;border-bottom:1px solid var(--line)!important;text-align:left!important}
+#IDX-main:has(a[href="#saveProperty"]) header *{line-height:1.25!important;letter-spacing:0!important;text-transform:none!important}
+#IDX-main:has(a[href="#saveProperty"]) header :is(h1,h2,h3,h4){margin:0!important;font-family:var(--serif)!important;font-weight:400!important;color:var(--navy)!important}
+#IDX-main:has(a[href="#saveProperty"]) header > div > div:first-child > :first-child,#IDX-main:has(a[href="#saveProperty"]) header > div > div:first-child > :first-child *{font-family:var(--serif)!important;font-size:clamp(30px,3vw,44px)!important;color:var(--navy)!important;text-transform:capitalize!important}
+#IDX-main:has(a[href="#saveProperty"]) header > div > div:first-child > :nth-child(2),#IDX-main:has(a[href="#saveProperty"]) header > div > div:first-child > :nth-child(2) *{font-family:var(--sans)!important;font-size:clamp(17px,1.4vw,20px)!important;color:var(--slate)!important;margin-top:10px!important}
+#IDX-main:has(a[href="#saveProperty"]) header [class*="rice"],#IDX-main:has(a[href="#saveProperty"]) header [class*="rice"] *{font-family:var(--serif)!important;font-size:clamp(24px,2.2vw,32px)!important;color:var(--navy)!important}
+#IDX-main:has(a[href="#saveProperty"]) a[href="#saveProperty"],#IDX-main:has(a[href="#saveProperty"]) a[href="?printable"],#IDX-main:has(a[href="#saveProperty"]) a[href$="?printable"],#IDX-main:has(a[href="#saveProperty"]) [class*="btn"],#IDX-main:has(a[href="#saveProperty"]) button:not([aria-label*="slide"]):not([class*="slick"]):not([class*="swiper"]),#IDX-main:has(a[href="#saveProperty"]) input[type=submit]{background:var(--navy)!important;color:var(--ivory)!important;border:1px solid var(--navy)!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;font-family:var(--sans)!important;font-weight:500!important;letter-spacing:.05em!important;background-image:none!important}
+#IDX-main:has(a[href="#saveProperty"]) a[href="#saveProperty"] *,#IDX-main:has(a[href="#saveProperty"]) a[href$="?printable"] *,#IDX-main:has(a[href="#saveProperty"]) [class*="btn"] *,#IDX-main:has(a[href="#saveProperty"]) button *{color:inherit!important}
+#IDX-main:has(a[href="#saveProperty"]) a[href$="?printable"]{background:transparent!important;color:var(--navy)!important}
+#IDX-main:has(a[href="#saveProperty"]) a[href="#saveProperty"]:hover,#IDX-main:has(a[href="#saveProperty"]) [class*="btn"]:hover,#IDX-main:has(a[href="#saveProperty"]) button:hover,#IDX-main:has(a[href="#saveProperty"]) input[type=submit]:hover{background:var(--navy-2)!important}
+#IDX-main:has(a[href="#saveProperty"]) a[href$="?printable"]:hover{background:var(--navy)!important;color:var(--ivory)!important}
+#IDX-main:has(a[href="#saveProperty"]) a[href*="/photogallery/"]{background:var(--navy)!important;color:var(--ivory)!important;border-radius:0!important;border:0!important;font-family:var(--sans)!important;letter-spacing:.06em!important}
+#IDX-main:has(a[href="#saveProperty"]) a[href*="/photogallery/"] *{color:inherit!important;background:transparent!important}
+#IDX-main:has(a[href="#saveProperty"]) a:not([class*="btn"]):not([href="#saveProperty"]):not([href$="?printable"]):not([href*="/photogallery/"]):not([href*="/details/listing/"]),#IDX-main:has(a[href="#saveProperty"]) label[for][role],#IDX-main:has(a[href="#saveProperty"]) [role=button]:not(button){color:var(--navy)!important}
+#IDX-main:has(a[href="#saveProperty"]) [role=tab] a,#IDX-main:has(a[href="#saveProperty"]) [role=tab] :is(h3,h4){color:var(--navy)!important;font-family:var(--serif)!important;font-weight:400!important}
+#IDX-main:has(a[href="#saveProperty"]) [role=tabpanel]{color:var(--navy)}
+#IDX-main:has(a[href="#saveProperty"]) input:not([type=submit]):not([type=checkbox]):not([type=radio]),#IDX-main:has(a[href="#saveProperty"]) textarea,#IDX-main:has(a[href="#saveProperty"]) select{border-radius:0!important;border:1px solid var(--line)!important;box-shadow:none!important;font-family:var(--sans)!important}
+#IDX-main:has(a[href="#saveProperty"]) input:focus,#IDX-main:has(a[href="#saveProperty"]) textarea:focus,#IDX-main:has(a[href="#saveProperty"]) select:focus{border-color:var(--navy)!important;outline:2px solid rgba(7,22,56,.15)!important}

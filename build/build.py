@@ -113,6 +113,16 @@ IDX_LINKS = {
     "listing-id": IDX + "/search/listingid",
 }
 
+# Search page areas: key -> (chip label, page heading, Showcase grid widget id, full IDX results)
+SEARCH_AREAS = [
+    ("all", "All Lee County", "Homes for Sale in Lee County", 15683, IDX_LINKS["lee-county"]),
+    ("auburn", "Auburn", "Homes for Sale in Auburn", 15684, IDX_LINKS["auburn"]),
+    ("opelika", "Opelika", "Homes for Sale in Opelika", 15685, IDX_LINKS["opelika"]),
+    ("new-construction", "New Construction", "New Construction Homes", 15686, IDX_LINKS["new-construction"]),
+]
+def search_url(key):
+    return "/search" + ("" if key == "all" else "?area=" + key) + "#results"
+
 _ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSET_V = _hl.md5((_ROOT/'css/site.css').read_bytes() + (_ROOT/'js/site.js').read_bytes()).hexdigest()[:8]
 
@@ -251,9 +261,9 @@ from leemap import lee_map
 
 
 AREAS = [
-    ("auburn", "Auburn", "Tree-lined streets, a lively downtown and neighborhoods where people know each other by name, from long-established addresses to newer communities.", IDX_LINKS["auburn"], "Explore Auburn Homes"),
-    ("opelika", "Opelika", "Restored brick storefronts along Railroad Avenue, a local dining scene worth lingering over and golf at Grand National just down the road.", IDX_LINKS["opelika"], "Explore Opelika Homes"),
-    ("county", "Smiths Station and Lee County", "Room to breathe in Smiths Station, Salem and Beauregard, with established subdivisions, wooded lots and acreage at a slower pace.", IDX_LINKS["lee-county"], "Explore Lee County Homes"),
+    ("auburn", "Auburn", "Tree-lined streets, a lively downtown and neighborhoods where people know each other by name, from long-established addresses to newer communities.", search_url("auburn"), "Explore Auburn Homes"),
+    ("opelika", "Opelika", "Restored brick storefronts along Railroad Avenue, a local dining scene worth lingering over and golf at Grand National just down the road.", search_url("opelika"), "Explore Opelika Homes"),
+    ("county", "Smiths Station and Lee County", "Room to breathe in Smiths Station, Salem and Beauregard, with established subdivisions, wooded lots and acreage at a slower pace.", search_url("all"), "Explore Lee County Homes"),
 ]
 
 

@@ -32,7 +32,7 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=7df14e1d">
+<link rel="stylesheet" href="css/site.css?v=6e98b069">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "RealEstateAgent", "@id": "https://ashrealestatehome.com/#organization", "name": "ASH Real Estate", "url": "https://ashrealestatehome.com/", "logo": "https://ashrealestatehome.com/img/icon-512.png", "image": "https://ashrealestatehome.com/images/og-image.jpg", "description": "An independently owned real estate brokerage rooted in Auburn, Alabama, offering thoughtful representation and local expertise throughout Auburn, Opelika and the greater Lee County area.", "telephone": "+1-334-246-1646", "email": "info@ashrealestatehome.com", "address": {"@type": "PostalAddress", "streetAddress": "326 N. College Street", "addressLocality": "Auburn", "addressRegion": "AL", "postalCode": "36830", "addressCountry": "US"}, "areaServed": [{"@type": "City", "name": "Auburn, Alabama"}, {"@type": "City", "name": "Opelika, Alabama"}, {"@type": "City", "name": "Smiths Station, Alabama"}, {"@type": "AdministrativeArea", "name": "Lee County, Alabama"}], "knowsAbout": ["Home buying", "Home selling", "Residential leasing", "New construction homes"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ashrealestatehome.com/"}, {"@type": "ListItem", "position": 2, "name": "Search Properties", "item": "https://ashrealestatehome.com/search"}]}]}</script>
 </head>
@@ -69,34 +69,36 @@
     </form>
   </div>
 </section>
-<section class="band tight">
-  <div class="wrap">
+<!--/IDX-->
+</div>
+<section class="results" id="results">
+  <div class="wrap res-wrap">
+    <div class="res-head">
+      <div>
+        <h2 data-area-title>Homes for Sale in Lee County</h2>
+        <p class="res-sub">Active listings, newest first. Select a home for photos and details.</p>
+      </div>
+      <nav class="area-chips" aria-label="Choose an area"><a href="/search#results" data-area="all">All Lee County</a><a href="/search?area=auburn#results" data-area="auburn">Auburn</a><a href="/search?area=opelika#results" data-area="opelika">Opelika</a><a href="/search?area=new-construction#results" data-area="new-construction">New Construction</a><a href="/contact?interest=renting">For Lease</a></nav>
+    </div>
+    <div class="res-shell">
+      <div class="res-list">
+        <div class="idx-cards" id="search-grid" aria-live="polite">
+          <script>(function(){var A={"all":15683,"auburn":15684,"opelika":15685,"new-construction":15686,"lee-county":15683},k=(new URLSearchParams(location.search).get("area")||"all");if(!A[k])k="all";document.write('<script charset="UTF-8" type="text/javascript" id="idxwidgetsrc-'+A[k]+'" src="https://search.ashrealestatehome.com/idx/customshowcasejs.php?widgetid='+A[k]+'"><\/script>');})();</script>
+          <noscript><p><a class="link" href="https://search.ashrealestatehome.com/idx/results/listings?idxID=e279&pt=1&ccz=county&county[]=1408&srt=newest">See every home for sale in Lee County</a></p></noscript>
+        </div>
+        <div class="res-more"><a class="btn ghost" data-area-all href="https://search.ashrealestatehome.com/idx/results/listings?idxID=e279&pt=1&ccz=county&county[]=1408&srt=newest">See Every Listing</a></div>
+      </div>
+      <aside class="res-map" aria-label="Map of homes for sale">
+        <div id="search-map">
+          <script charset="UTF-8" type="text/javascript" id="idxwidgetsrc-3875" src="https://search.ashrealestatehome.com/idx/mapwidgetjs.php?widgetid=3875"></script>
+        </div>
+      </aside>
+    </div>
     <div class="search-ways">
       <a class="sway" href="https://search.ashrealestatehome.com/idx/map/mapsearch"><strong>Map Search</strong><span>Draw an area or browse homes on the map.</span></a>
       <a class="sway" href="https://search.ashrealestatehome.com/idx/search/advanced"><strong>Advanced Search</strong><span>Filter by subdivision, lot size, year built and more.</span></a>
       <a class="sway" href="https://search.ashrealestatehome.com/idx/search/address"><strong>Search by Address</strong><span>Look up a specific property.</span></a>
       <a class="sway" href="https://search.ashrealestatehome.com/idx/search/listingid"><strong>Search by MLS Number</strong><span>Go straight to a listing you've seen.</span></a>
-    </div>
-  </div>
-</section>
-<!--/IDX-->
-</div>
-<section class="band on-white browse" id="browse">
-  <div class="wrap">
-    <div class="head-row"><div class="head"><h2>Browse by Area</h2></div></div>
-    <div class="btabs" data-btabs>
-      <div class="btab-list" role="tablist" aria-label="Browse by area"><button role="tab" id="bt-auburn" data-hash="auburn" aria-controls="bp-auburn" aria-selected="true">Auburn</button><button role="tab" id="bt-opelika" data-hash="opelika" aria-controls="bp-opelika" aria-selected="false" tabindex=-1>Opelika</button><button role="tab" id="bt-lee-county" data-hash="lee-county" aria-controls="bp-lee-county" aria-selected="false" tabindex=-1>Lee County</button><button role="tab" id="bt-new-construction" data-hash="new-construction" aria-controls="bp-new-construction" aria-selected="false" tabindex=-1>New Construction</button><button role="tab" id="bt-for-lease" data-hash="for-lease" aria-controls="bp-for-lease" aria-selected="false" tabindex=-1>For Lease</button><span class="btab-ind" aria-hidden="true"></span></div>
-      <div class="bpanel" role="tabpanel" id="bp-auburn" aria-labelledby="bt-auburn">
-      <div class="bpanel-go"><p class="lede">Homes for sale across Auburn, from established neighborhoods to new communities, newest listings first.</p><a class="btn" href="https://search.ashrealestatehome.com/idx/results/listings?idxID=e279&pt=1&ccz=city&city[]=2007&srt=newest">View Auburn Homes</a></div>
-    </div><div class="bpanel" role="tabpanel" id="bp-opelika" aria-labelledby="bt-opelika" hidden>
-      <div class="bpanel-go"><p class="lede">Homes for sale throughout Opelika, from the historic downtown streets to the growing communities around it.</p><a class="btn" href="https://search.ashrealestatehome.com/idx/results/listings?idxID=e279&pt=1&ccz=city&city[]=34561&srt=newest">View Opelika Homes</a></div>
-    </div><div class="bpanel" role="tabpanel" id="bp-lee-county" aria-labelledby="bt-lee-county" hidden>
-      <div class="bpanel-go"><p class="lede">Every home for sale in Lee County, including Smiths Station, Loachapoka and the surrounding countryside.</p><a class="btn" href="https://search.ashrealestatehome.com/idx/results/listings?idxID=e279&pt=1&ccz=county&county[]=1408&srt=newest">View Lee County Homes</a></div>
-    </div><div class="bpanel" role="tabpanel" id="bp-new-construction" aria-labelledby="bt-new-construction" hidden>
-      <div class="bpanel-go"><p class="lede">Newly built homes in Dawson Corner, Dickson Place and Swann's Bridge, newest listings first.</p><a class="btn" href="https://search.ashrealestatehome.com/idx/results/listings?idxID=e279&pt=1&a_subdivision[]=DAWSON+CORNER+VILLAS&a_subdivision[]=DICKSON+PLACE&a_subdivision[]=SWANN%27S+BRIDGE&srt=newest">View New Construction</a></div>
-    </div><div class="bpanel" role="tabpanel" id="bp-for-lease" aria-labelledby="bt-for-lease" hidden>
-      <div class="bpanel-go"><p class="lede">Lease listings aren't part of the MLS search. Tell us what you're looking for and an agent will send you homes that fit.</p><a class="btn" href="/contact?interest=renting">Ask About Leasing</a></div>
-    </div>
     </div>
   </div>
 </section>
@@ -144,7 +146,7 @@
     </div>
   </div>
 </footer>
-<script src="js/site.js?v=7df14e1d"></script>
+<script src="js/site.js?v=6e98b069"></script>
 <script src="https://www.remedire.com/api/public/leads.js?s=CXlGN7ZOtSt8bRguOPPU8zuK"
   data-source="CXlGN7ZOtSt8bRguOPPU8zuK" async
   onerror="var s=this;setTimeout(function(){var n=document.createElement('script');n.src=s.src;n.async=true;n.setAttribute('data-source',s.getAttribute('data-source'));document.body.appendChild(n)},30000)"></script>
