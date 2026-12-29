@@ -1189,3 +1189,6 @@ body:not(.home) .site-header :focus-visible{outline-color:var(--navy)}
 .res-map .map-fallback .lee-map{width:100%;height:auto;max-height:70%}
 .res-map #search-map{position:absolute;inset:0;z-index:1}
 .res-map #search-map:has(.idx-map-placeholder){visibility:hidden}
+/* IDX search pages: the Advanced Search / Listing ID / Address / Map Search tabs in navy and ivory */
+#IDX-main a:is([href$="/idx/search/advanced"],[href$="/idx/search/listingid"],[href$="/idx/search/address"],[href$="/idx/map/mapsearch"]):not(nav *){background:var(--ivory)!important;color:var(--navy)!important;border:1px solid var(--navy)!important;border-radius:0!important;box-shadow:none!important;opacity:1!important}
+#IDX-main a:is([href$="/idx/search/advanced"],[href$="/idx/search/listingid"],[href$="/idx/search/address"],[href$="/idx/map/mapsearch"]):not(nav *):is(:hover,[aria-current]){background:var(--navy)!important;color:var(--ivory)!important}

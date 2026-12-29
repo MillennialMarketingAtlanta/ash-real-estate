@@ -114,7 +114,7 @@
   /* IDX Broker pages (they share this script through the wrapper) */
   if (location.hostname.indexOf("search.") === 0) {
     const here = location.href.split(/[?#]/)[0];
-    document.querySelectorAll("#IDX-main nav a[href]").forEach(a => {
+    document.querySelectorAll("#IDX-main nav a[href], #IDX-main a[href$=\"/idx/search/advanced\"], #IDX-main a[href$=\"/idx/map/mapsearch\"], #IDX-main a[href$=\"/idx/search/address\"], #IDX-main a[href$=\"/idx/search/listingid\"]").forEach(a => {
       if (a.href.split(/[?#]/)[0] === here) a.setAttribute("aria-current", "page");
     });
     const fixPrivacy = () => document.querySelectorAll('a[href$="/privacy.html"]').forEach(a => { a.href = a.href.replace(/\.html$/, ""); });
