@@ -119,24 +119,139 @@
     });
     const fixPrivacy = () => document.querySelectorAll('a[href$="/privacy.html"]').forEach(a => { a.href = a.href.replace(/\.html$/, ""); });
     fixPrivacy(); setTimeout(fixPrivacy, 1500);
+    const idxMain = document.getElementById("IDX-main");
+    const ready = fn => (document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", fn) : fn());
+    if (idxMain && idxMain.classList.contains("IDX-page-listing")) ready(() => { try { ashListing(idxMain); } catch (e) {} });
+    if (idxMain && idxMain.classList.contains("IDX-page-moreinfo")) {
+      const h = document.getElementById("IDX-moreinfoHeader");
+      if (h && h.firstChild && h.firstChild.nodeType === 3) h.firstChild.textContent = "Request Information ";
+    }
   }
 
-  /* TEMP: class map of IDX pages (#ashdebug) */
-  if (location.hash === "#ashdebug") setTimeout(() => {
-    const out = [];
-    const walk = (el, d) => {
-      if (d > 11 || out.length > 700) return;
-      if (["SCRIPT","STYLE","SVG","PATH","OPTION","BR","NOSCRIPT"].includes(el.tagName.toUpperCase())) return;
-      const c = (typeof el.className === "string" && el.className.trim()) ? "." + el.className.trim().split(/\s+/).join(".") : "";
-      const t = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent.trim()).join(" ").slice(0, 22);
-      if (el.id || c || t) out.push(d + " " + el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + c + (t ? " «" + t + "»" : ""));
-      [...el.children].forEach(ch => walk(ch, d + 1));
-    };
-    walk(document.querySelector("#IDX-main") || document.body, 0);
-    const pre = document.createElement("pre"); pre.id = "ashdebug";
-    pre.textContent = "ASHDUMP\n" + out.join("\n");
-    document.body.prepend(pre);
-  }, 3000);
+  /* IDX listing page: photo mosaic across the top, price and key stats, full description, tidy links,
+     similar homes, and the contact form moved to the bottom (Listed by courtesy kept under the photos) */
+  function ashListing(m) {
+    const q = s => m.querySelector(s);
+    const text = s => { const el = q(s); return el ? el.textContent.trim() : ""; };
+    const titleCase = t => t.toLowerCase().replace(/(^|[\s\-\/'])([a-z])/g, (x, a, b) => a + b.toUpperCase());
+    const photo = q("#IDX-primaryPhoto");
+    const header = q("#IDX-detailsHeader");
+    const street = q("#IDX-detailsAddressStreet");
+    const streetText = street ? street.textContent.replace(/\s+/g, " ").trim() : "";
+    if (street) street.querySelectorAll("span").forEach(sp => { sp.textContent = titleCase(sp.textContent); });
+
+    /* Listed by: kept (MLS rule), as a small line under the photos */
+    let courtesy = "";
+    if (photo) [...photo.childNodes].forEach(n => { if (n.nodeType === 3 && /listed by/i.test(n.textContent)) { courtesy = n.textContent.trim(); n.textContent = ""; } });
+    if (!courtesy) courtesy = text(".IDX-mlsSelectorRulesCourtesy .IDX-selectorText");
+
+    /* photos */
+    const hero = document.createElement("div");
+    hero.className = "ash-hero";
+    m.insertBefore(hero, m.firstChild);
+    const srcs = photo ? [...photo.querySelectorAll(".swiper-slide img")].map(i => i.getAttribute("data-src") || i.getAttribute("src") || "").filter(s => s && !/^data:/.test(s)) : [];
+    if (photo && srcs.length >= 5) {
+      hero.classList.add("ash-mosaic");
+      const gal = document.createElement("div");
+      gal.className = "ash-gallery"; gal.hidden = true;
+      gal.setAttribute("role", "dialog"); gal.setAttribute("aria-modal", "true"); gal.setAttribute("aria-label", "Photos of " + titleCase(streetText));
+      gal.innerHTML = '<div class="ash-gallery-bar"><p></p><button type="button" class="ash-gallery-close">Close Photos</button></div>';
+      gal.querySelector("p").textContent = titleCase(streetText);
+      gal.append(photo);
+      document.body.append(gal);
+      const close = gal.querySelector(".ash-gallery-close");
+      let opener = null;
+      const sw = () => (photo.querySelector(".swiper") || {}).swiper;
+      const open = (i, btn) => {
+        opener = btn; gal.hidden = false;
+        document.documentElement.classList.add("ash-noscroll");
+        const s = sw();
+        setTimeout(() => { window.dispatchEvent(new Event("resize")); if (s) { s.update(); s.slideTo(i, 0); } }, 30);
+        close.focus();
+      };
+      const shut = () => { gal.hidden = true; document.documentElement.classList.remove("ash-noscroll"); if (opener) opener.focus(); };
+      close.addEventListener("click", shut);
+      gal.addEventListener("keydown", e => {
+        const s = sw();
+        if (e.key === "Escape") shut();
+        else if (e.key === "ArrowRight" && s) s.slideNext();
+        else if (e.key === "ArrowLeft" && s) s.slidePrev();
+      });
+      srcs.slice(0, 5).forEach((src, i) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "ash-tile";
+        b.setAttribute("aria-label", "Open photo " + (i + 1) + " of " + srcs.length);
+        const img = document.createElement("img");
+        img.alt = ""; img.src = src; if (i) img.loading = "lazy";
+        b.append(img);
+        b.addEventListener("click", () => open(i, b));
+        hero.append(b);
+      });
+      const all = document.createElement("button");
+      all.type = "button"; all.className = "ash-allphotos";
+      all.textContent = "View All " + srcs.length + " Photos";
+      all.addEventListener("click", () => open(0, all));
+      hero.append(all);
+    } else if (photo) {
+      hero.append(photo);
+      setTimeout(() => window.dispatchEvent(new Event("resize")), 50);
+    }
+    if (courtesy) {
+      const c = document.createElement("p");
+      c.className = "ash-courtesy"; c.textContent = courtesy;
+      hero.after(c);
+    }
+
+    /* price, status and key stats under the address */
+    const field = id => text(".IDX-field-" + id + " .IDX-text");
+    const addr = q("#IDX-detailsAddress");
+    if (addr && field("listingPrice")) {
+      const p = document.createElement("div");
+      p.className = "ash-price";
+      p.textContent = field("listingPrice");
+      if (field("propStatus")) { const st = document.createElement("span"); st.className = "ash-status"; st.textContent = field("propStatus"); p.append(st); }
+      addr.append(p);
+    }
+    const stats = [["bedrooms", "Beds"], ["totalBaths", "Baths"], ["sqFt", "Sq Ft"], ["acres", "Acres"], ["yearBuilt", "Year Built"]].filter(([id]) => field(id));
+    if (header && stats.length) {
+      const dl = document.createElement("dl");
+      dl.className = "ash-stats";
+      stats.forEach(([id, label]) => {
+        const d = document.createElement("div");
+        const dt = document.createElement("dt"); dt.textContent = label;
+        const dd = document.createElement("dd"); dd.textContent = field(id);
+        d.append(dt, dd); dl.append(d);
+      });
+      header.append(dl);
+    }
+
+    /* full description, clear links */
+    const exp = q("#expanded"); if (exp) exp.checked = true;
+    const desc = q(".IDX-clamp__target"); if (desc) desc.classList.remove("clamped");
+    const more = q("#IDX-detailsDescriptionActionsMoreInfo"); if (more) more.textContent = "Request Information";
+
+    /* similar homes, then the contact form at the very bottom */
+    const container = q("#IDX-detailsPageContainer");
+    const wrapper = q("#IDX-detailsWrapper");
+    const similar = q("#IDX-detailsSimilar");
+    const contact = q("#IDX-detailsContact");
+    const aside = q("#IDX-detailsAside");
+    if (container && wrapper) {
+      if (similar) wrapper.after(similar);
+      if (contact) {
+        const band = document.createElement("section");
+        band.className = "ash-contact-band";
+        band.setAttribute("aria-label", "Ask about this home");
+        band.append(contact);
+        (similar || wrapper).after(band);
+        const h = contact.querySelector("#IDX-listingHeader");
+        if (h && h.firstChild && h.firstChild.nodeType === 3) h.firstChild.textContent = "Interested in This Home? ";
+        const msg = contact.querySelector("textarea");
+        if (msg && !msg.value && streetText) msg.value = "I'd like more information about " + titleCase(streetText) + ".";
+      }
+      if (aside && !aside.querySelector("form, .IDX-similar-listings")) aside.style.display = "none";
+    }
+  }
 
   /* Property search forms: send the filters to the live IDX Broker results */
   const IDX_RES = "https://search.ashrealestatehome.com/idx/results/listings?idxID=e279";

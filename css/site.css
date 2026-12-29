@@ -1149,47 +1149,220 @@ body:not(.home) .site-header :focus-visible{outline-color:var(--navy)}
 .area-chips a:hover{border-color:var(--navy)}
 .area-chips a[aria-current]{background:var(--navy);border-color:var(--navy);color:var(--ivory)}
 .res-shell{display:block}
-.res-map{position:sticky;top:calc(var(--header-h) + 100px);height:calc(100vh - var(--header-h) - 124px);min-height:420px;background:var(--stone-soft);border:1px solid var(--line);overflow:hidden}
-#search-map,#search-map>div,#search-map [id^="IDX-mapControlContainer"],#search-map [id^="IDX-mapContainer"],#search-map [id^="IDX-mapWidget"]{width:100%!important;height:100%!important;max-width:none!important}
-#search-map [id^="IDX-mapHeader"]{display:none!important}
 .res-more{margin-top:48px;text-align:center}
 .results .search-ways{margin-top:clamp(56px,5vw,80px)}
-@media(max-width:1000px){
-  .res-shell{grid-template-columns:1fr}
-  .res-map{order:-1;position:relative;top:0;height:min(60vh,420px);min-height:300px}
-}
 
-/* IDX listing detail page: ASH type and colors in place of IDX gray, blue and pills */
-#IDX-main:has(a[href="#saveProperty"]) nav:has(a[href*="/idx/results/"],a[href*="/idx/details/listing/"]){background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;padding:0 0 14px!important;margin-bottom:28px!important;box-shadow:none!important}
-#IDX-main:has(a[href="#saveProperty"]) nav:has(a[href*="/idx/results/"],a[href*="/idx/details/listing/"]) *{background:transparent!important;box-shadow:none!important}
-#IDX-main:has(a[href="#saveProperty"]) nav:has(a[href*="/idx/results/"],a[href*="/idx/details/listing/"]) a{border:0!important;border-radius:0!important;padding:6px 0!important;margin:0 14px 0 0!important;color:var(--navy)!important;font:500 13px/1.4 var(--sans)!important;letter-spacing:.06em!important;text-transform:uppercase;text-decoration:none!important;min-height:0!important;width:auto!important}
-#IDX-main:has(a[href="#saveProperty"]) nav:has(a[href*="/idx/results/"],a[href*="/idx/details/listing/"]) a:hover{text-decoration:underline!important;text-underline-offset:4px}
-#IDX-main:has(a[href="#saveProperty"]) nav:has(a[href*="/idx/results/"],a[href*="/idx/details/listing/"]) svg,#IDX-main:has(a[href="#saveProperty"]) nav:has(a[href*="/idx/results/"],a[href*="/idx/details/listing/"]) img{width:14px!important;height:14px!important;fill:currentColor;color:var(--navy)}
-#IDX-main:has(a[href="#saveProperty"]) header{background:transparent!important;border:0!important;padding:0 0 24px!important;margin:0 0 28px!important;border-bottom:1px solid var(--line)!important;text-align:left!important}
-#IDX-main:has(a[href="#saveProperty"]) header *{line-height:1.25!important;letter-spacing:0!important;text-transform:none!important}
-#IDX-main:has(a[href="#saveProperty"]) header :is(h1,h2,h3,h4){margin:0!important;font-family:var(--serif)!important;font-weight:400!important;color:var(--navy)!important}
-#IDX-main:has(a[href="#saveProperty"]) header > div > div:first-child > :first-child,#IDX-main:has(a[href="#saveProperty"]) header > div > div:first-child > :first-child *{font-family:var(--serif)!important;font-size:clamp(30px,3vw,44px)!important;color:var(--navy)!important;text-transform:capitalize!important}
-#IDX-main:has(a[href="#saveProperty"]) header > div > div:first-child > :nth-child(2),#IDX-main:has(a[href="#saveProperty"]) header > div > div:first-child > :nth-child(2) *{font-family:var(--sans)!important;font-size:clamp(17px,1.4vw,20px)!important;color:var(--slate)!important;margin-top:10px!important}
-#IDX-main:has(a[href="#saveProperty"]) header [class*="rice"],#IDX-main:has(a[href="#saveProperty"]) header [class*="rice"] *{font-family:var(--serif)!important;font-size:clamp(24px,2.2vw,32px)!important;color:var(--navy)!important}
-#IDX-main:has(a[href="#saveProperty"]) a[href="#saveProperty"],#IDX-main:has(a[href="#saveProperty"]) a[href="?printable"],#IDX-main:has(a[href="#saveProperty"]) a[href$="?printable"],#IDX-main:has(a[href="#saveProperty"]) [class*="btn"],#IDX-main:has(a[href="#saveProperty"]) button:not([aria-label*="slide"]):not([class*="slick"]):not([class*="swiper"]),#IDX-main:has(a[href="#saveProperty"]) input[type=submit]{background:var(--navy)!important;color:var(--ivory)!important;border:1px solid var(--navy)!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;font-family:var(--sans)!important;font-weight:500!important;letter-spacing:.05em!important;background-image:none!important}
-#IDX-main:has(a[href="#saveProperty"]) a[href="#saveProperty"] *,#IDX-main:has(a[href="#saveProperty"]) a[href$="?printable"] *,#IDX-main:has(a[href="#saveProperty"]) [class*="btn"] *,#IDX-main:has(a[href="#saveProperty"]) button *{color:inherit!important}
-#IDX-main:has(a[href="#saveProperty"]) a[href$="?printable"]{background:transparent!important;color:var(--navy)!important}
-#IDX-main:has(a[href="#saveProperty"]) a[href="#saveProperty"]:hover,#IDX-main:has(a[href="#saveProperty"]) [class*="btn"]:hover,#IDX-main:has(a[href="#saveProperty"]) button:hover,#IDX-main:has(a[href="#saveProperty"]) input[type=submit]:hover{background:var(--navy-2)!important}
-#IDX-main:has(a[href="#saveProperty"]) a[href$="?printable"]:hover{background:var(--navy)!important;color:var(--ivory)!important}
-#IDX-main:has(a[href="#saveProperty"]) a[href*="/photogallery/"]{background:var(--navy)!important;color:var(--ivory)!important;border-radius:0!important;border:0!important;font-family:var(--sans)!important;letter-spacing:.06em!important}
-#IDX-main:has(a[href="#saveProperty"]) a[href*="/photogallery/"] *{color:inherit!important;background:transparent!important}
-#IDX-main:has(a[href="#saveProperty"]) a:not([class*="btn"]):not([href="#saveProperty"]):not([href$="?printable"]):not([href*="/photogallery/"]):not([href*="/details/listing/"]),#IDX-main:has(a[href="#saveProperty"]) label[for][role],#IDX-main:has(a[href="#saveProperty"]) [role=button]:not(button){color:var(--navy)!important}
-#IDX-main:has(a[href="#saveProperty"]) [role=tab] a,#IDX-main:has(a[href="#saveProperty"]) [role=tab] :is(h3,h4){color:var(--navy)!important;font-family:var(--serif)!important;font-weight:400!important}
-#IDX-main:has(a[href="#saveProperty"]) [role=tabpanel]{color:var(--navy)}
-#IDX-main:has(a[href="#saveProperty"]) input:not([type=submit]):not([type=checkbox]):not([type=radio]),#IDX-main:has(a[href="#saveProperty"]) textarea,#IDX-main:has(a[href="#saveProperty"]) select{border-radius:0!important;border:1px solid var(--line)!important;box-shadow:none!important;font-family:var(--sans)!important}
-#IDX-main:has(a[href="#saveProperty"]) input:focus,#IDX-main:has(a[href="#saveProperty"]) textarea:focus,#IDX-main:has(a[href="#saveProperty"]) select:focus{border-color:var(--navy)!important;outline:2px solid rgba(7,22,56,.15)!important}
-
-/* Map panel: IDX map widget over a static county map with a link to the full IDX map search,
-   which shows whenever the widget can't draw its map */
-.res-map .map-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:28px;background:var(--ivory)}
-.res-map .map-fallback .lee-map{width:100%;height:auto;max-height:70%}
-.res-map #search-map{position:absolute;inset:0;z-index:1}
-.res-map #search-map:has(.idx-map-placeholder){visibility:hidden}
 /* IDX search pages: the Advanced Search / Listing ID / Address / Map Search tabs in navy and ivory */
 #IDX-main a:is([href$="/idx/search/advanced"],[href$="/idx/search/listingid"],[href$="/idx/search/address"],[href$="/idx/map/mapsearch"]):not(nav *){background:var(--ivory)!important;color:var(--navy)!important;border:1px solid var(--navy)!important;border-radius:0!important;box-shadow:none!important;opacity:1!important}
 #IDX-main a:is([href$="/idx/search/advanced"],[href$="/idx/search/listingid"],[href$="/idx/search/address"],[href$="/idx/map/mapsearch"]):not(nav *):is(:hover,[aria-current]){background:var(--navy)!important;color:var(--ivory)!important}
+
+/* v37 IDX listing page (#IDX-main.IDX-page-listing), rebuilt by site.js into: full-width photo mosaic,
+   address and price, key stats, full description, details in columns, similar homes, contact form last. */
+html.ash-noscroll{overflow:hidden}
+body:has(#IDX-main.IDX-page-listing){overflow-x:clip}
+.idx-main:has(#IDX-main.IDX-page-listing){padding-top:0}
+#IDX-main.IDX-page-listing :is(#IDX-detailsTopNav,#IDX-detailsHeaderActions,#IDX-detailsSlidesActions,#IDX-detailsShareThis,.IDX-container-row.IDX-hidden-desktop,#IDX-detailsContactModal,.IDX-clamp__button,#IDX-detailsDescriptionActionsMoreInfoLinkDescription,#IDX-detailsDescriptionActionsDirectionsDescription,#IDX-detailsBasicInfo,#IDX-detailsContainer-e279--hopoZoning,#IDX-field-builderName,#IDX-field-clip,#IDX-field-humanModifiedYN,#IDX-field-permission,#IDX-field-mlsStatus,#IDX-field-propertySubTypeAdditional,#IDX-field-livingAreaSource,#IDX-field-currentPrice,#IDX-field-aboveGradeFinishedArea,.IDX-icon-arrow-up,#IDX-detailsAddressRegion .IDX-detailsAddress__divider,#IDX-detailsAddressRegion .IDX-detailsAddress__divider+span){display:none!important}
+#IDX-main.IDX-page-listing{color:var(--navy);font-family:var(--sans)}
+#IDX-main.IDX-page-listing *{box-shadow:none!important}
+
+/* photos: edge to edge across the top */
+.ash-hero{position:relative;width:100vw;margin-left:calc(50% - 50vw);background:var(--navy)}
+.ash-hero.ash-mosaic{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:4px;height:clamp(380px,68vh,760px)}
+.ash-tile{position:relative;display:block;padding:0;margin:0;border:0;background:var(--navy);cursor:zoom-in;overflow:hidden;min-height:0}
+.ash-tile:first-child{grid-row:1/3}
+.ash-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.ash-tile:hover img{transform:scale(1.03)}
+.ash-tile:focus-visible{outline:3px solid var(--ivory);outline-offset:-6px}
+.ash-allphotos{position:absolute;right:max(var(--gut),24px);bottom:24px;display:inline-flex;align-items:center;min-height:46px;padding:0 22px;background:var(--ivory);color:var(--navy);border:0;font:500 14px/1 var(--sans);letter-spacing:.05em;cursor:pointer}
+.ash-allphotos:hover{background:var(--white)}
+@media(max-width:800px){
+  .ash-hero.ash-mosaic{grid-template-columns:1fr;grid-template-rows:1fr;height:clamp(280px,58vw,460px)}
+  .ash-tile:not(:first-child){display:none}
+  .ash-tile:first-child{grid-row:auto}
+  .ash-allphotos{right:16px;bottom:16px;min-height:40px;padding:0 16px;font-size:13px}
+}
+/* slider used inline (few photos) or in the full-screen gallery */
+.ash-hero:not(.ash-mosaic) #IDX-primaryPhoto,.ash-gallery #IDX-primaryPhoto{margin:0!important;padding:0!important;max-width:none!important;width:100%!important;font-size:0!important}
+.ash-hero:not(.ash-mosaic) .swiper-slide,.ash-hero:not(.ash-mosaic) .swiper-slide img{height:clamp(320px,66vh,720px)!important}
+#IDX-primaryPhoto .swiper-slide img{width:100%!important;object-fit:cover}
+.ash-gallery #IDX-primaryPhoto .swiper-slide{display:flex;align-items:center;justify-content:center;height:calc(100vh - 96px)!important}
+.ash-gallery #IDX-primaryPhoto .swiper-slide img{height:100%!important;width:100%!important;object-fit:contain!important;max-height:none!important}
+#IDX-primaryPhoto .swiper-pagination{font:500 14px/1 var(--sans)!important;color:var(--ivory)!important;background:rgba(7,22,56,.7)!important;padding:8px 12px!important;width:auto!important;left:24px!important;bottom:24px!important;border-radius:0!important}
+#IDX-primaryPhoto :is(.swiper-button-prev,.swiper-button-next){width:52px!important;height:52px!important;background:rgba(246,244,239,.92)!important;border-radius:0!important;display:flex!important;align-items:center;justify-content:center}
+#IDX-primaryPhoto :is(.swiper-button-prev,.swiper-button-next)::after{display:none}
+#IDX-primaryPhoto :is(.swiper-button-prev,.swiper-button-next) img{width:18px;height:18px}
+.ash-gallery{position:fixed;inset:0;z-index:1000;background:#050f26;display:flex;flex-direction:column}
+.ash-gallery[hidden]{display:none}
+.ash-gallery-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:96px;padding:0 max(var(--gut),20px);color:var(--ivory)}
+.ash-gallery-bar p{margin:0;font-family:var(--serif);font-size:clamp(18px,1.6vw,24px)}
+.ash-gallery-close{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:transparent;color:var(--ivory);border:1px solid var(--line-light);font:500 14px/1 var(--sans);letter-spacing:.05em;cursor:pointer}
+.ash-gallery-close:hover,.ash-gallery-close:focus-visible{background:var(--ivory);color:var(--navy)}
+.ash-courtesy{margin:12px 0 0;font-size:12.5px;color:var(--slate);letter-spacing:.02em}
+
+/* address, price, stats */
+#IDX-main.IDX-page-listing #IDX-detailsHeader{background:transparent!important;border:0!important;padding:clamp(36px,4vw,56px) 0 0!important;margin:0!important;text-align:left!important}
+#IDX-main.IDX-page-listing #IDX-detailsHeader .IDX-row{display:block!important;margin:0!important}
+#IDX-main.IDX-page-listing #IDX-detailsAddress{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 40px;max-width:none!important;width:100%!important;flex:none!important;padding:0!important}
+#IDX-main.IDX-page-listing #IDX-detailsAddressStreet{flex:1 1 100%;margin:0!important;font:400 clamp(34px,3.6vw,54px)/1.1 var(--serif)!important;color:var(--navy)!important;letter-spacing:-.01em}
+#IDX-main.IDX-page-listing #IDX-detailsAddressStreet span{font:inherit!important;color:inherit!important;text-transform:none!important}
+#IDX-main.IDX-page-listing #IDX-detailsAddressRegion,#IDX-main.IDX-page-listing #IDX-detailsAddressRegion span{font:400 clamp(17px,1.4vw,20px)/1.4 var(--sans)!important;color:var(--slate)!important;text-transform:none!important;letter-spacing:.01em}
+.ash-price{display:flex;align-items:center;gap:16px;margin-left:auto;font:400 clamp(28px,2.6vw,38px)/1 var(--serif);color:var(--navy)}
+.ash-status{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;background:var(--navy);color:var(--ivory);font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.ash-stats{display:flex;flex-wrap:wrap;margin:clamp(28px,3vw,40px) 0 0;padding:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ash-stats div{flex:1 1 140px;padding:22px 24px 22px 0;margin:0}
+.ash-stats div+div{padding-left:24px;border-left:1px solid var(--line)}
+.ash-stats dt{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--slate)}
+.ash-stats dd{margin:6px 0 0;font:400 clamp(24px,2vw,30px)/1.1 var(--serif);color:var(--navy)}
+@media(max-width:640px){.ash-stats div{flex-basis:45%;padding:18px 0}.ash-stats div+div{padding-left:0;border-left:0}.ash-stats div:nth-child(even){padding-left:18px;border-left:1px solid var(--line)}}
+
+/* single column: content, then similar homes, then the contact form */
+#IDX-main.IDX-page-listing #IDX-detailsPageContainer,#IDX-main.IDX-page-listing #IDX-detailsWrapper{display:block!important;max-width:none!important;padding:0!important;margin:0!important;background:transparent!important}
+#IDX-main.IDX-page-listing #IDX-detailsMain{width:auto!important;max-width:none!important;padding:0!important;float:none!important}
+#IDX-main.IDX-page-listing #IDX-detailsCourtesy{display:none!important}
+#IDX-main.IDX-page-listing #IDX-detailsDescription{display:grid;grid-template-columns:minmax(0,1fr);max-width:50em;margin:clamp(40px,4vw,56px) 0 0!important;padding:0!important;border:0!important}
+#IDX-main.IDX-page-listing #IDX-detailsDescription::before{content:"About This Home";font:400 clamp(26px,2.4vw,34px)/1.2 var(--serif);margin-bottom:18px}
+#IDX-main.IDX-page-listing .IDX-clamp__target{display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;max-height:none!important;overflow:visible!important;font:400 18px/1.75 var(--sans)!important;color:var(--navy)!important;margin:0!important}
+#IDX-main.IDX-page-listing .IDX-clamp__target::after{display:none!important}
+#IDX-main.IDX-page-listing #IDX-detailsDescriptionActions{display:flex!important;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:28px!important;justify-content:flex-start!important}
+#IDX-main.IDX-page-listing #IDX-detailsDescriptionActions .IDX-tooltip-wrapper{display:contents}
+#IDX-main.IDX-page-listing #IDX-detailsDescriptionActionsMoreInfo{display:inline-flex!important;align-items:center;min-height:50px;padding:0 28px!important;background:var(--navy)!important;color:var(--ivory)!important;border:1px solid var(--navy)!important;border-radius:1px!important;font:500 15px/1 var(--sans)!important;letter-spacing:.04em!important;text-decoration:none!important;text-transform:none!important}
+#IDX-main.IDX-page-listing #IDX-detailsDescriptionActionsMoreInfo:hover{background:var(--navy-2)!important}
+#IDX-main.IDX-page-listing #IDX-detailsDescriptionActionsDirections{padding:0!important;background:none!important;border:0!important;color:var(--navy)!important;font:500 15px/1.4 var(--sans)!important;text-decoration:underline!important;text-underline-offset:5px;text-transform:none!important;letter-spacing:.02em!important;min-height:0!important}
+
+/* the details: section headings over two columns of label/value rows */
+#IDX-main.IDX-page-listing #IDX-detailsFields{margin-top:clamp(56px,5vw,80px)!important;padding:0!important}
+#IDX-main.IDX-page-listing #IDX-detailsFields::before{content:"Property Details";display:block;font:400 clamp(26px,2.4vw,34px)/1.2 var(--serif);margin-bottom:8px}
+#IDX-main.IDX-page-listing #IDX-fieldsWrapper{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,5vw,80px)}
+#IDX-main.IDX-page-listing .IDX-panel{background:transparent!important;border:0!important;border-radius:0!important;margin:0!important;padding:0!important;width:auto!important;float:none!important}
+#IDX-main.IDX-page-listing .IDX-panel-heading{background:transparent!important;border:0!important;padding:32px 0 12px!important;border-bottom:1px solid var(--navy)!important}
+#IDX-main.IDX-page-listing .IDX-panel-title,#IDX-main.IDX-page-listing .IDX-panel-title a{font:500 14px/1.3 var(--sans)!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:var(--navy)!important;text-decoration:none!important;pointer-events:none}
+#IDX-main.IDX-page-listing .IDX-panel-collapse{display:block!important;height:auto!important}
+#IDX-main.IDX-page-listing .IDX-panel-body{display:block!important;padding:0!important;background:transparent!important;border:0!important}
+#IDX-main.IDX-page-listing .IDX-field{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;padding:12px 0!important;margin:0!important;border-bottom:1px solid var(--line)!important;width:auto!important;float:none!important;background:transparent!important}
+#IDX-main.IDX-page-listing .IDX-field .IDX-label{font:400 15px/1.5 var(--sans)!important;color:var(--slate)!important;width:auto!important;padding:0!important;text-align:left!important}
+#IDX-main.IDX-page-listing .IDX-field .IDX-text{font:400 15px/1.5 var(--sans)!important;color:var(--navy)!important;width:auto!important;padding:0!important;text-align:left!important}
+@media(max-width:760px){#IDX-main.IDX-page-listing #IDX-fieldsWrapper{grid-template-columns:1fr}}
+
+/* similar homes */
+#IDX-main.IDX-page-listing #IDX-detailsSimilar{margin-top:clamp(64px,6vw,96px)!important;padding:0!important;width:auto!important;float:none!important}
+#IDX-main.IDX-page-listing .IDX-pageHeader{font:400 clamp(26px,2.4vw,34px)/1.2 var(--serif)!important;color:var(--navy)!important;text-transform:none!important;letter-spacing:0!important;margin:0 0 24px!important;padding:0!important;border:0!important;background:transparent!important}
+#IDX-main.IDX-page-listing .IDX-similar-listings{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:0!important}
+#IDX-main.IDX-page-listing .IDX-similar-listings--item{position:relative;display:flex!important;flex-direction:column;width:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;float:none!important}
+#IDX-main.IDX-page-listing .IDX-similar-listings--item-MLSLogo{position:absolute;right:8px;top:8px;width:56px!important;height:auto!important;z-index:1;background:rgba(255,255,255,.85);padding:2px}
+#IDX-main.IDX-page-listing a.IDX-similar-listings--item-image{display:block;aspect-ratio:4/3;overflow:hidden}
+#IDX-main.IDX-page-listing img.IDX-similar-listings--item-image{width:100%!important;height:100%!important;object-fit:cover;border-radius:0!important;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+#IDX-main.IDX-page-listing .IDX-similar-listings--item:hover img.IDX-similar-listings--item-image{transform:scale(1.03)}
+#IDX-main.IDX-page-listing .IDX-similar-listings--info{padding:16px 0 0!important;text-align:left!important;flex:1;display:flex;flex-direction:column}
+#IDX-main.IDX-page-listing .IDX-similar-listings--price{font:400 24px/1.2 var(--serif)!important;color:var(--navy)!important}
+#IDX-main.IDX-page-listing .IDX-similar-listings--info :is(.IDX-text,span){font:400 15px/1.5 var(--sans)!important;color:var(--slate)!important;text-transform:none!important}
+#IDX-main.IDX-page-listing .IDX-similar-listings--address-street{display:block;color:var(--navy)!important;margin-top:4px}
+#IDX-main.IDX-page-listing .IDX-similar-listings--redirect{margin-top:auto;padding-top:14px}
+#IDX-main.IDX-page-listing .IDX-similar-listings--redirect a{display:inline-flex!important;align-items:center;min-height:42px;padding:0 18px!important;background:transparent!important;color:var(--navy)!important;border:1px solid var(--navy)!important;border-radius:1px!important;font:500 14px/1 var(--sans)!important;letter-spacing:.04em;text-decoration:none!important;text-transform:none!important}
+#IDX-main.IDX-page-listing .IDX-similar-listings--redirect a:hover{background:var(--navy)!important;color:var(--ivory)!important}
+@media(max-width:1000px){#IDX-main.IDX-page-listing .IDX-similar-listings{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#IDX-main.IDX-page-listing .IDX-similar-listings{grid-template-columns:1fr}}
+
+/* contact band at the very bottom (moved there by site.js) */
+.ash-contact-band{width:100vw;margin:clamp(72px,7vw,110px) 0 0 calc(50% - 50vw);padding:clamp(56px,6vw,96px) 0;background:var(--stone-soft)}
+.ash-contact-band>#IDX-detailsContact{display:block!important;width:min(var(--wrap),100% - 2*var(--gut))!important;margin:0 auto!important;padding:0!important;float:none!important;background:transparent!important;border:0!important}
+#IDX-main.IDX-page-listing #IDX-detailscontactContainer{padding:0!important;background:transparent!important;border:0!important}
+#IDX-main.IDX-page-listing .IDX-pageHeader__listingID{display:block;margin-top:8px;font:400 14px/1.4 var(--sans);color:var(--slate);letter-spacing:.04em}
+#IDX-main.IDX-page-listing #IDX-detailsMain>#IDX-detailsFields+*{margin-top:0}
+
+/* IDX lead forms (listing page contact band and the Request More Information page):
+   the same fields, labels and button as the site contact form */
+#IDX-main .IDX-contact-content{display:grid!important;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:clamp(36px,5vw,88px);align-items:start;margin:0!important;padding:0!important;background:transparent!important;border:0!important}
+#IDX-main .IDX-leadFormWrap{width:auto!important;max-width:none!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;border-radius:0!important;float:none!important}
+#IDX-main .IDX-contactForm{display:grid!important;grid-template-columns:minmax(0,1fr);gap:22px;margin:0!important;padding:0!important;background:transparent!important;border:0!important}
+#IDX-main .IDX-contactForm .IDX-customRegistrationFields{display:grid!important;grid-template-columns:1fr 1fr;gap:22px 24px;width:auto!important;float:none!important;padding:0!important;margin:0!important}
+#IDX-main .IDX-contactForm .IDX-contact-form__title{grid-column:1/-1;font:400 clamp(22px,2vw,28px)/1.2 var(--serif)!important;color:var(--navy)!important;text-transform:none!important;letter-spacing:0!important;margin:0!important}
+#IDX-main .IDX-contactForm .IDX-message-column{width:auto!important;float:none!important;padding:0!important;margin:0!important;display:flex;flex-direction:column;gap:18px}
+#IDX-main .IDX-contactForm [id$="-group"]{display:flex!important;flex-direction:column;gap:8px;margin:0!important;padding:0!important;width:auto!important;float:none!important}
+#IDX-main .IDX-contactForm .IDX-control-label{font:400 14px/1.4 var(--sans)!important;letter-spacing:.02em!important;color:var(--slate)!important;text-transform:none!important;width:auto!important;padding:0!important;margin:0!important;text-align:left!important}
+#IDX-main .IDX-contactForm .IDX-required{color:inherit!important}
+#IDX-main .IDX-contactForm .IDX-form-group--PL{width:auto!important;padding:0!important;margin:0!important}
+#IDX-main .IDX-contactForm :is(input:not([type=hidden]):not([type=checkbox]),textarea,select){width:100%!important;min-height:50px;padding:13px 14px!important;font:400 16px/1.4 var(--sans)!important;color:var(--navy)!important;background:var(--white)!important;border:1px solid var(--line)!important;border-radius:1px!important;box-shadow:none!important}
+#IDX-main .IDX-contactForm textarea{min-height:140px!important;resize:vertical}
+#IDX-main .IDX-contactForm :is(input,textarea,select):focus{outline:none!important;border-color:var(--navy)!important;box-shadow:0 0 0 1px var(--navy)!important}
+#IDX-main .IDX-contactForm .IDX-contact__actions{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+#IDX-main .IDX-contactForm .IDX-submit-btn{display:inline-flex!important;align-items:center;justify-content:center;width:auto!important;min-height:50px;padding:0 32px!important;background:var(--navy)!important;color:var(--ivory)!important;border:1px solid var(--navy)!important;border-radius:1px!important;font:500 15px/1 var(--sans)!important;letter-spacing:.04em!important;text-transform:none!important;cursor:pointer}
+#IDX-main .IDX-contactForm .IDX-submit-btn:hover{background:var(--navy-2)!important}
+#IDX-main .IDX-contactForm .IDX-googleRecaptchaPolicy{font-size:12.5px!important;color:var(--slate)!important;text-align:left!important;margin:0!important}
+#IDX-main .IDX-contactForm .IDX-googleRecaptchaPolicy a{color:var(--navy)!important}
+#IDX-main .IDX-contact-information{width:auto!important;float:none!important;padding:0 0 0 clamp(24px,3vw,40px)!important;margin:0!important;border:0!important;border-left:1px solid var(--line)!important;background:transparent!important}
+#IDX-main .IDX-contactInfo{font:400 16px/1.7 var(--sans)!important;color:var(--slate)!important}
+#IDX-main .IDX-contactInfo *{font:inherit!important}
+#IDX-main .IDX-contactInfo .IDX-contact__name{font:400 24px/1.25 var(--serif)!important;color:var(--navy)!important;margin-bottom:10px!important}
+#IDX-main .IDX-contactInfo a{color:var(--navy)!important;word-break:break-word}
+@media(max-width:860px){#IDX-main .IDX-contact-content{grid-template-columns:1fr}#IDX-main .IDX-contact-information{padding:24px 0 0!important;border-left:0!important;border-top:1px solid var(--line)!important}}
+@media(max-width:560px){#IDX-main .IDX-contactForm .IDX-customRegistrationFields{grid-template-columns:1fr}}
+
+/* Request More Information page */
+#IDX-main.IDX-page-moreinfo{color:var(--navy)}
+#IDX-main.IDX-page-moreinfo #IDX-moreinfoContainer{max-width:none!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important}
+#IDX-main.IDX-page-moreinfo #IDX-moreinfoHeader{font:400 clamp(38px,4vw,58px)/1.08 var(--serif)!important;color:var(--navy)!important;text-transform:none!important;letter-spacing:-.01em!important;margin:0 0 28px!important;padding:0!important;border:0!important;background:transparent!important}
+#IDX-main.IDX-page-moreinfo #IDX-moreinfoHeader .IDX-pageHeader__listingID{display:none}
+#IDX-main.IDX-page-moreinfo .IDX-PIH{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin:0 0 clamp(40px,4vw,56px)!important;padding:22px 0!important;background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}
+#IDX-main.IDX-page-moreinfo .IDX-PIH__row--listingID{display:none!important}
+#IDX-main.IDX-page-moreinfo .IDX-PIH__row--details{display:flex!important;flex-wrap:wrap;align-items:baseline;gap:6px 18px;flex:1 1 auto;padding:0!important;margin:0!important}
+#IDX-main.IDX-page-moreinfo .IDX-PIH__row--details>div:nth-child(2){display:none}
+#IDX-main.IDX-page-moreinfo .IDX-PIH__address,#IDX-main.IDX-page-moreinfo .IDX-PIH__address *{font:400 clamp(20px,1.8vw,26px)/1.3 var(--serif)!important;color:var(--navy)!important;text-transform:none!important;letter-spacing:0!important}
+#IDX-main.IDX-page-moreinfo .IDX-PIH__bedBathArea,#IDX-main.IDX-page-moreinfo .IDX-PIH__bedBathArea *{font:400 16px/1.4 var(--sans)!important;color:var(--slate)!important;text-transform:none!important;letter-spacing:.01em!important;background:transparent!important;border:0!important;padding:0!important}
+#IDX-main.IDX-page-moreinfo .IDX-PIH__vertical-divider{display:inline-block;width:1px!important;height:14px!important;margin:0 10px!important;background:var(--line)!important}
+#IDX-main.IDX-page-moreinfo #IDX-PIHBathDescription{display:none!important}
+#IDX-main.IDX-page-moreinfo .IDX-PIH__row--action{padding:0!important;margin:0!important}
+#IDX-main.IDX-page-moreinfo .IDX-PIH__row--action a{display:inline-flex!important;align-items:center;min-height:46px;padding:0 22px!important;background:transparent!important;color:var(--navy)!important;border:1px solid var(--navy)!important;border-radius:1px!important;font:500 14px/1 var(--sans)!important;letter-spacing:.04em!important;text-transform:none!important;text-decoration:none!important;opacity:1!important}
+#IDX-main.IDX-page-moreinfo .IDX-PIH__row--action a:hover{background:var(--navy)!important;color:var(--ivory)!important}
+#IDX-main.IDX-page-moreinfo .IDX-PIH__row--action a.IDX-hidden--tablet{display:inline-flex!important}
+#IDX-main.IDX-page-moreinfo .IDX-PIH__row--action a:not(:first-child){display:none!important}
+
+/* Map Search page */
+#IDX-main.IDX-page-mapsearch{color:var(--navy)}
+#IDX-main.IDX-page-mapsearch #IDX-searchPageWrapper{max-width:none!important;padding:0!important;background:transparent!important}
+#IDX-main.IDX-page-mapsearch .no-gap-hr{border:0!important;border-top:1px solid var(--line)!important;margin:20px 0 0!important}
+#IDX-main.IDX-page-mapsearch #prime-map-search--filter-bar{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:20px 0!important;background:transparent!important}
+#IDX-main.IDX-page-mapsearch #prime-map-search--filter-bar__flyto{flex:1 1 320px;max-width:520px}
+#IDX-main.IDX-page-mapsearch .vue-tags-input{max-width:none!important;width:100%!important;background:transparent!important}
+#IDX-main.IDX-page-mapsearch .ti-input{min-height:48px;padding:6px 12px!important;background:var(--white)!important;border:1px solid var(--line)!important;border-radius:1px!important}
+#IDX-main.IDX-page-mapsearch .ti-input:focus-within{border-color:var(--navy)!important;box-shadow:0 0 0 1px var(--navy)!important}
+#IDX-main.IDX-page-mapsearch .ti-new-tag-input{font:400 16px/1.4 var(--sans)!important;color:var(--navy)!important;background:transparent!important;width:100%!important}
+#IDX-main.IDX-page-mapsearch .ti-tag{background:var(--navy)!important;color:var(--ivory)!important;border-radius:1px!important;font:500 13px/1 var(--sans)!important}
+#IDX-main.IDX-page-mapsearch .idx-filter-button{min-height:46px;padding:0 16px!important;background:var(--white)!important;color:var(--navy)!important;border:1px solid var(--line)!important;border-radius:1px!important;font:500 13px/1 var(--sans)!important;letter-spacing:.06em!important}
+#IDX-main.IDX-page-mapsearch .idx-filter-button:hover{border-color:var(--navy)!important}
+#IDX-main.IDX-page-mapsearch .idx-filter-button *{color:inherit!important;font:inherit!important}
+#IDX-main.IDX-page-mapsearch .idx-filter-apply-button{background:var(--navy)!important;color:var(--ivory)!important;border:1px solid var(--navy)!important;border-radius:1px!important}
+#IDX-main.IDX-page-mapsearch .idx-filter-apply-button-white{background:transparent!important;color:var(--navy)!important}
+#IDX-main.IDX-page-mapsearch .btn-group button.active{background:var(--navy)!important;color:var(--ivory)!important;border-color:var(--navy)!important}
+#IDX-main.IDX-page-mapsearch #prime-map-search--main-content-container{display:grid!important;grid-template-columns:minmax(0,11fr) minmax(0,9fr);gap:0;height:calc(100vh - var(--header-h) - 24px)!important;min-height:560px;border:1px solid var(--line);background:var(--white)}
+#IDX-main.IDX-page-mapsearch #prime-map-search--map{width:auto!important;height:100%!important;position:relative!important}
+#IDX-main.IDX-page-mapsearch #IDX-map{height:100%!important}
+#IDX-main.IDX-page-mapsearch #prime-map-search--results{width:auto!important;height:100%!important;overflow-y:auto!important;padding:20px!important;background:var(--ivory)!important}
+#IDX-main.IDX-page-mapsearch #listing-results-count__chip{background:var(--navy)!important;color:var(--ivory)!important;border-radius:1px!important;font:500 13px/1 var(--sans)!important;letter-spacing:.06em!important}
+#IDX-main.IDX-page-mapsearch .listing-card__wrap,#IDX-main.IDX-page-mapsearch .listing-card__parent{border-radius:0!important;box-shadow:none!important}
+#IDX-main.IDX-page-mapsearch .listing-card__parent{background:var(--white)!important;border:1px solid var(--line)!important;border-radius:0!important;overflow:hidden;transition:border-color .2s}
+#IDX-main.IDX-page-mapsearch .listing-card__parent:hover{border-color:var(--navy)!important}
+#IDX-main.IDX-page-mapsearch .listing-card__image{border-radius:0!important}
+#IDX-main.IDX-page-mapsearch .listing-card__prop-status{background:var(--navy)!important;color:var(--ivory)!important;border-radius:0!important;font:500 12px/1 var(--sans)!important;letter-spacing:.08em!important;text-transform:uppercase!important;padding:8px 10px!important}
+#IDX-main.IDX-page-mapsearch .listing-card__listing-price{font:400 24px/1.2 var(--serif)!important;color:var(--navy)!important}
+#IDX-main.IDX-page-mapsearch .listing-card__price-reduced{background:var(--stone-soft)!important;color:var(--navy)!important;border-radius:0!important}
+#IDX-main.IDX-page-mapsearch .listing-card__core-fields,#IDX-main.IDX-page-mapsearch .listing-card__core-fields *{font:400 14px/1.5 var(--sans)!important;color:var(--slate)!important;text-transform:none!important}
+#IDX-main.IDX-page-mapsearch .listing-card__address{font:400 15px/1.5 var(--sans)!important;color:var(--navy)!important;text-transform:capitalize!important}
+#IDX-main.IDX-page-mapsearch .listing-card__virtual-tour{background:var(--ivory)!important;border-radius:0!important}
+#IDX-main.IDX-page-mapsearch .listing-card__virtual-tour a{color:var(--navy)!important}
+#IDX-main.IDX-page-mapsearch .leaflet-label{background:var(--navy)!important;color:var(--ivory)!important;border:0!important;border-radius:1px!important;font:500 12px/1 var(--sans)!important;box-shadow:none!important}
+#IDX-main.IDX-page-mapsearch .leaflet-label::before{border-top-color:var(--navy)!important}
+#IDX-main.IDX-page-mapsearch .leaflet-bar a,#IDX-main.IDX-page-mapsearch .leaflet-control-layers-toggle{border-radius:0!important}
+@media(max-width:900px){
+  #IDX-main.IDX-page-mapsearch #prime-map-search--main-content-container{grid-template-columns:1fr;grid-template-rows:min(55vh,420px) auto;height:auto!important}
+  #IDX-main.IDX-page-mapsearch #prime-map-search--results{height:auto!important;max-height:none!important}
+}
+
+/* Advanced, Address and Listing ID search pages */
+#IDX-main.IDX-category-search{color:var(--navy);font-family:var(--sans)}
+#IDX-main.IDX-category-search :is(h1,h2,h3,legend,.IDX-pageHeader){font-family:var(--serif)!important;font-weight:400!important;color:var(--navy)!important;text-transform:none!important;letter-spacing:0!important}
+#IDX-main.IDX-category-search label{font:400 14px/1.4 var(--sans)!important;color:var(--slate)!important;letter-spacing:.02em}
+#IDX-main.IDX-category-search :is(input[type=text],input[type=number],input[type=search],input[type=email],input:not([type]),select){min-height:48px;padding:11px 14px!important;font:400 16px/1.4 var(--sans)!important;color:var(--navy)!important;background:var(--white)!important;border:1px solid var(--line)!important;border-radius:1px!important;box-shadow:none!important}
+#IDX-main.IDX-category-search :is(input,select):focus{outline:none!important;border-color:var(--navy)!important;box-shadow:0 0 0 1px var(--navy)!important}
+#IDX-main.IDX-category-search :is(button[type=submit],input[type=submit],.IDX-btn-primary,[id*="submit" i],[class*="submit" i]){min-height:50px;padding:0 32px!important;background:var(--navy)!important;color:var(--ivory)!important;border:1px solid var(--navy)!important;border-radius:1px!important;font:500 15px/1 var(--sans)!important;letter-spacing:.04em!important;text-transform:none!important;text-shadow:none!important;box-shadow:none!important;background-image:none!important}
+#IDX-main.IDX-category-search :is(button[type=submit],input[type=submit],.IDX-btn-primary):hover{background:var(--navy-2)!important}
+#IDX-main.IDX-category-search :is(.IDX-panel,fieldset,.IDX-searchSection,[class*="Section"]){border-radius:0!important;box-shadow:none!important}
