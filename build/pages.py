@@ -145,8 +145,11 @@ def page_bodies(h):
       <div class="head"><h2>Featured Properties</h2></div>
       <a class="link" href="{L['new-construction']}">View All Properties</a>
     </div>
-    <!--IDX:featured-->
-    {carousel("".join(listing(*l) for l in RESALE))}
+    <!--IDX:featured  IDX Broker Showcase widget 15682: the 5 newest listings in Dawson Corner, Dickson Place and Swann's Bridge-->
+    <div class="idx-featured">
+      <script charset="UTF-8" type="text/javascript" id="idxwidgetsrc-15682" src="https://search.ashrealestatehome.com/idx/customshowcasejs.php?widgetid=15682"></script>
+      <noscript><p><a class="link" href="{L['new-construction']}">See the newest homes in Dawson Corner, Dickson Place and Swann's Bridge</a></p></noscript>
+    </div>
     <!--/IDX-->
   </div>
 </section>

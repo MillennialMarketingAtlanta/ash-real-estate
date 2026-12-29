@@ -1090,3 +1090,25 @@ body:not(.home) .site-header :focus-visible{outline-color:var(--navy)}
   color: #F6F4EF !important;
   border-radius: 0 !important;
 }
+
+/* v35 Homepage featured listings: IDX Broker Showcase widget restyled as ASH cards */
+.idx-featured{min-height:200px}
+.idx-featured [id^="IDX-showcaseGallery"]{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;width:100%!important;border-spacing:0!important;table-layout:auto!important;font-size:inherit!important;margin:0!important}
+.idx-featured [id^="IDX-showcaseGallery"] > *, .idx-featured .IDX-showcaseRow, .idx-featured tbody, .idx-featured tr{display:contents!important}
+.idx-featured .IDX-showcaseCell{display:flex!important;flex-direction:column;align-items:stretch;width:auto!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:none!important;text-align:left!important;color:var(--navy)}
+.idx-featured .IDX-showcaseCell div{text-align:left!important}
+.idx-featured .IDX-showcaseContainer{order:0;position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--stone-soft);margin:0 0 16px!important;padding:0!important;width:100%!important;height:auto!important}
+.idx-featured .IDX-showcaseLink{display:block!important;width:100%!important;height:100%!important;font-size:0}
+.idx-featured .IDX-showcaseLink:before{display:none!important}
+.idx-featured .IDX-showcasePhoto{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.idx-featured .IDX-showcaseCell:hover .IDX-showcasePhoto{transform:scale(1.03)}
+.idx-featured .IDX-showcaseCell > div:not(.IDX-showcaseContainer){order:2;font-family:var(--sans);font-size:15px;line-height:1.5;color:var(--slate);margin:0!important;padding:0!important}
+.idx-featured .IDX-showcaseCell > [class*="Price"]{order:1!important;font-family:var(--serif)!important;font-size:26px!important;line-height:1.2!important;color:var(--navy)!important;margin:0 0 6px!important}
+.idx-featured .IDX-showcaseCell > [class*="Address"]:not([class*="City"]){color:var(--navy)!important}
+.idx-featured [class*="ViewAll"], .idx-featured .IDX-showcaseDisclaimerLink{display:none!important}
+@media(max-width:1100px){
+  .idx-featured [id^="IDX-showcaseGallery"]{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(260px,38%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px!important;-webkit-overflow-scrolling:touch}
+  .idx-featured .IDX-showcaseCell{scroll-snap-align:start}
+}
+@media(max-width:600px){.idx-featured [id^="IDX-showcaseGallery"]{grid-auto-columns:80%}}
+@media(prefers-reduced-motion:reduce){.idx-featured .IDX-showcasePhoto{transition:none}}
