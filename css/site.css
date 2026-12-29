@@ -1399,3 +1399,24 @@ body:has(#IDX-main.IDX-page-listing){overflow-x:clip}
 #IDX-main:has(nav[aria-label="Page Navigation"]) [aria-label="Filter by"] button:is([type=submit],:last-of-type){background:var(--navy)!important;color:var(--ivory)!important;border-color:var(--navy)!important}
 #IDX-main .leaflet-marker-pane > div:not(.marker-cluster),#IDX-main .leaflet-marker-pane > div > div{background:var(--navy)!important;border-color:var(--navy)!important;color:var(--ivory)!important;box-shadow:none!important}
 #IDX-main .leaflet-marker-pane > div::after,#IDX-main .leaflet-marker-pane > div::before,#IDX-main .leaflet-marker-pane > div > div::after,#IDX-main .leaflet-marker-pane > div > div::before{border-top-color:var(--navy)!important}
+
+/* MLS disclaimer: small, light, quiet */
+#IDX-main .ash-disclaimer,#IDX-main .ash-disclaimer *{font:400 12px/1.6 var(--sans)!important;color:var(--slate)!important;letter-spacing:0!important;text-align:left!important}
+#IDX-main .ash-disclaimer{max-width:72em;margin:clamp(40px,4vw,56px) 0 0!important;padding:20px 0 0!important;border-top:1px solid var(--line)}
+#IDX-main .ash-disclaimer img{display:inline-block!important;width:56px!important;height:auto!important;margin:0 10px 6px 0!important;vertical-align:middle;float:left}
+#IDX-main .IDX-mlsSelectorRulesCourtesy{display:none!important}
+.idx-main .wrap > div:last-child:not(#IDX-main){font-size:12px!important;color:var(--slate)}
+
+/* listing contact band v2: contained card, clear heading, form and details side by side */
+.ash-contact-band{width:auto!important;margin:clamp(64px,6vw,96px) 0 0!important;padding:clamp(32px,5vw,72px)!important;background:var(--stone-soft)!important}
+.ash-contact-band>#IDX-detailsContact{width:auto!important;max-width:none!important}
+#IDX-main.IDX-page-listing #IDX-listingHeader{display:block!important;visibility:visible!important;font:400 clamp(32px,3.2vw,46px)/1.1 var(--serif)!important;color:var(--navy)!important;margin:0!important}
+#IDX-main.IDX-page-listing #IDX-listingHeader .IDX-pageHeader__listingID{display:none!important}
+.ash-contact-lede{margin:12px 0 clamp(28px,3vw,40px)!important;font:400 18px/1.6 var(--sans);color:var(--slate);max-width:36em}
+#IDX-main .IDX-contactForm .IDX-contact-form__title{display:none!important}
+#IDX-main .IDX-contact-content .IDX-leadFormWrap{background:var(--white)!important;padding:clamp(24px,3vw,40px)!important;border:1px solid var(--line)!important}
+#IDX-main .IDX-contactForm .IDX-customRegistrationFields>*{background:transparent!important}
+#IDX-main .IDX-contact-information{border-left:0!important;padding:clamp(8px,1vw,16px) 0 0!important}
+#IDX-main .IDX-contactInfo{font-size:16px!important}
+#IDX-main .IDX-contactInfo .IDX-contact__name::before{content:"Your Agent";display:block;font:500 12px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--slate);margin-bottom:8px}
+#IDX-main .IDX-contactForm .IDX-contact__actions{flex-direction:row!important;flex-wrap:wrap;align-items:center!important;gap:12px 20px!important}

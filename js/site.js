@@ -117,6 +117,13 @@
     const ACTIVE_MAP = "https://search.ashrealestatehome.com/idx/results/listings?idxID=e279&pt=1&ccz=county&county[]=1408&a_propStatus[]=Active&srt=newest";
     document.querySelectorAll('a[href$="/idx/map/mapsearch"]').forEach(a => { a.href = ACTIVE_MAP; });
     const here = location.href.split(/[?#]/)[0];
+    /* MLS disclaimer: tag it so it can be set small and light */
+    const tagDisclaimer = () => document.querySelectorAll("#IDX-main div, #IDX-main p").forEach(el => {
+      if (el.classList.contains("ash-disclaimer")) return;
+      const own = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(" ");
+      if (/MLS/.test(own) && /reliable but not guaranteed|All rights reserved/i.test(own)) el.classList.add("ash-disclaimer");
+    });
+    tagDisclaimer(); setTimeout(tagDisclaimer, 1500);
     document.querySelectorAll("#IDX-main nav a[href], #IDX-main a[href$=\"/idx/search/advanced\"], #IDX-main a[href$=\"/idx/map/mapsearch\"], #IDX-main a[href$=\"/idx/search/address\"], #IDX-main a[href$=\"/idx/search/listingid\"]").forEach(a => {
       if (a.href.split(/[?#]/)[0] === here) a.setAttribute("aria-current", "page");
     });
@@ -252,6 +259,7 @@
         (similar || wrapper).after(band);
         const h = contact.querySelector("#IDX-listingHeader");
         if (h && h.firstChild && h.firstChild.nodeType === 3) h.firstChild.textContent = "Interested in This Home? ";
+        if (h && !contact.querySelector(".ash-contact-lede")) { const p = document.createElement("p"); p.className = "ash-contact-lede"; p.textContent = "Ask a question or request a private showing, and we'll be in touch."; h.after(p); }
         const msg = contact.querySelector("textarea");
         if (msg && !msg.value && streetText) msg.value = "I'd like more information about " + titleCase(streetText) + ".";
       }
