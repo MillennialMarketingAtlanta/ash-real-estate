@@ -121,6 +121,23 @@
     fixPrivacy(); setTimeout(fixPrivacy, 1500);
   }
 
+  /* TEMP: structure dump for styling IDX pages (#ashdebug) */
+  if (location.hash === "#ashdebug") {
+    const out = [];
+    const walk = (el, d) => {
+      if (d > 9 || out.length > 900) return;
+      const c = (el.className && typeof el.className === "string") ? "." + el.className.trim().split(/\s+/).join(".") : "";
+      const t = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent.trim()).join(" ").slice(0, 40);
+      out.push("  ".repeat(d) + el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + c + (t ? " «" + t + "»" : ""));
+      [...el.children].forEach(ch => walk(ch, d + 1));
+    };
+    const root = document.querySelector("#IDX-main") || document.body;
+    walk(root, 0);
+    const pre = document.createElement("pre");
+    pre.id = "ashdebug"; pre.textContent = out.join("\n");
+    document.body.prepend(pre);
+  }
+
   /* Property search forms: send the filters to the live IDX Broker results */
   const IDX_RES = "https://search.ashrealestatehome.com/idx/results/listings?idxID=e279";
   const PLACES = [
