@@ -125,6 +125,9 @@
     if (idxMain && idxMain.classList.contains("IDX-page-moreinfo")) {
       const h = document.getElementById("IDX-moreinfoHeader");
       if (h && h.firstChild && h.firstChild.nodeType === 3) h.firstChild.textContent = "Request Information ";
+      const street = document.querySelector(".IDX-PIH__street");
+      const msg = idxMain.querySelector(".IDX-contactForm textarea");
+      if (street && msg && !msg.value) msg.value = "I'd like more information about " + street.textContent.trim() + ".";
     }
   }
 
