@@ -1068,7 +1068,7 @@ body:not(.home) .site-header :focus-visible{outline-color:var(--navy)}
 /* Search tabs (Advanced Search, Listing ID, Address, Map Search) and the
    Back to Results bar: ASH navy and ivory instead of IDX blue and gray.
    site.js marks the tab for the current page with aria-current. */
-#IDX-main nav:not([aria-label="Page Navigation"]):not(:has(a[href*="/idx/results/"])) a {
+#IDX-main nav:not([aria-label="Page Navigation"]):not(:has(a[href*="/idx/results/"],a[href*="/idx/details/listing/"])) a {
   background: #F6F4EF !important;
   color: #071638 !important;
   border: 1px solid #071638 !important;
@@ -1076,9 +1076,9 @@ body:not(.home) .site-header :focus-visible{outline-color:var(--navy)}
   box-shadow: none !important;
   text-shadow: none !important;
 }
-#IDX-main nav:not([aria-label="Page Navigation"]):not(:has(a[href*="/idx/results/"])) a[aria-current],
-#IDX-main nav:not([aria-label="Page Navigation"]):not(:has(a[href*="/idx/results/"])) a:hover,
-#IDX-main nav:not([aria-label="Page Navigation"]):not(:has(a[href*="/idx/results/"])) a:focus-visible {
+#IDX-main nav:not([aria-label="Page Navigation"]):not(:has(a[href*="/idx/results/"],a[href*="/idx/details/listing/"])) a[aria-current],
+#IDX-main nav:not([aria-label="Page Navigation"]):not(:has(a[href*="/idx/results/"],a[href*="/idx/details/listing/"])) a:hover,
+#IDX-main nav:not([aria-label="Page Navigation"]):not(:has(a[href*="/idx/results/"],a[href*="/idx/details/listing/"])) a:focus-visible {
   background: #071638 !important;
   color: #F6F4EF !important;
 }
@@ -1159,11 +1159,11 @@ body:not(.home) .site-header :focus-visible{outline-color:var(--navy)}
 }
 
 /* IDX listing detail page: ASH type and colors in place of IDX gray, blue and pills */
-#IDX-main:has(a[href="#saveProperty"]) nav:has(a[href*="/idx/results/"]){background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;padding:0 0 14px!important;margin-bottom:28px!important;box-shadow:none!important}
-#IDX-main:has(a[href="#saveProperty"]) nav:has(a[href*="/idx/results/"]) *{background:transparent!important;box-shadow:none!important}
-#IDX-main:has(a[href="#saveProperty"]) nav:has(a[href*="/idx/results/"]) a{border:0!important;border-radius:0!important;padding:6px 0!important;margin:0 14px 0 0!important;color:var(--navy)!important;font:500 13px/1.4 var(--sans)!important;letter-spacing:.06em!important;text-transform:uppercase;text-decoration:none!important;min-height:0!important;width:auto!important}
-#IDX-main:has(a[href="#saveProperty"]) nav:has(a[href*="/idx/results/"]) a:hover{text-decoration:underline!important;text-underline-offset:4px}
-#IDX-main:has(a[href="#saveProperty"]) nav:has(a[href*="/idx/results/"]) svg,#IDX-main:has(a[href="#saveProperty"]) nav:has(a[href*="/idx/results/"]) img{width:14px!important;height:14px!important;fill:currentColor;color:var(--navy)}
+#IDX-main:has(a[href="#saveProperty"]) nav:has(a[href*="/idx/results/"],a[href*="/idx/details/listing/"]){background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;padding:0 0 14px!important;margin-bottom:28px!important;box-shadow:none!important}
+#IDX-main:has(a[href="#saveProperty"]) nav:has(a[href*="/idx/results/"],a[href*="/idx/details/listing/"]) *{background:transparent!important;box-shadow:none!important}
+#IDX-main:has(a[href="#saveProperty"]) nav:has(a[href*="/idx/results/"],a[href*="/idx/details/listing/"]) a{border:0!important;border-radius:0!important;padding:6px 0!important;margin:0 14px 0 0!important;color:var(--navy)!important;font:500 13px/1.4 var(--sans)!important;letter-spacing:.06em!important;text-transform:uppercase;text-decoration:none!important;min-height:0!important;width:auto!important}
+#IDX-main:has(a[href="#saveProperty"]) nav:has(a[href*="/idx/results/"],a[href*="/idx/details/listing/"]) a:hover{text-decoration:underline!important;text-underline-offset:4px}
+#IDX-main:has(a[href="#saveProperty"]) nav:has(a[href*="/idx/results/"],a[href*="/idx/details/listing/"]) svg,#IDX-main:has(a[href="#saveProperty"]) nav:has(a[href*="/idx/results/"],a[href*="/idx/details/listing/"]) img{width:14px!important;height:14px!important;fill:currentColor;color:var(--navy)}
 #IDX-main:has(a[href="#saveProperty"]) header{background:transparent!important;border:0!important;padding:0 0 24px!important;margin:0 0 28px!important;border-bottom:1px solid var(--line)!important;text-align:left!important}
 #IDX-main:has(a[href="#saveProperty"]) header *{line-height:1.25!important;letter-spacing:0!important;text-transform:none!important}
 #IDX-main:has(a[href="#saveProperty"]) header :is(h1,h2,h3,h4){margin:0!important;font-family:var(--serif)!important;font-weight:400!important;color:var(--navy)!important}
