@@ -1361,7 +1361,7 @@ body:has(#IDX-main.IDX-page-listing){overflow-x:clip}
 #IDX-main.IDX-category-search{color:var(--navy);font-family:var(--sans)}
 #IDX-main.IDX-category-search :is(h1,h2,h3,legend,.IDX-pageHeader){font-family:var(--serif)!important;font-weight:400!important;color:var(--navy)!important;text-transform:none!important;letter-spacing:0!important}
 #IDX-main.IDX-category-search label{font:400 14px/1.4 var(--sans)!important;color:var(--slate)!important;letter-spacing:.02em}
-#IDX-main.IDX-category-search :is(input[type=text],input[type=number],input[type=search],input[type=email],input:not([type]),select){min-height:48px;padding:11px 14px!important;font:400 16px/1.4 var(--sans)!important;color:var(--navy)!important;background:var(--white)!important;border:1px solid var(--line)!important;border-radius:1px!important;box-shadow:none!important}
+#IDX-main.IDX-category-search :is(input[type=text],input[type=number],input[type=search],input[type=email],input:not([type]),select):not(.select2-search__field){min-height:48px;padding:11px 14px!important;font:400 16px/1.4 var(--sans)!important;color:var(--navy)!important;background:var(--white)!important;border:1px solid var(--line)!important;border-radius:1px!important;box-shadow:none!important}
 #IDX-main.IDX-category-search :is(input,select):focus{outline:none!important;border-color:var(--navy)!important;box-shadow:0 0 0 1px var(--navy)!important}
 #IDX-main.IDX-category-search :is(button[type=submit],input[type=submit],.IDX-btn-primary,[id*="submit" i],[class*="submit" i]){min-height:50px;padding:0 32px!important;background:var(--navy)!important;color:var(--ivory)!important;border:1px solid var(--navy)!important;border-radius:1px!important;font:500 15px/1 var(--sans)!important;letter-spacing:.04em!important;text-transform:none!important;text-shadow:none!important;box-shadow:none!important;background-image:none!important}
 #IDX-main.IDX-category-search :is(button[type=submit],input[type=submit],.IDX-btn-primary):hover{background:var(--navy-2)!important}
@@ -1377,3 +1377,13 @@ body:has(#IDX-main.IDX-page-listing){overflow-x:clip}
 #IDX-main.IDX-page-mapsearch #prime-map-search--results--header{grid-column:1/-1}
 #IDX-main:is(.IDX-page-moreinfo,.IDX-page-listing){background:transparent!important;padding:0!important;box-shadow:none!important;border:0!important}
 #IDX-main.IDX-page-moreinfo .IDX-PIH__row--action a{height:auto!important;line-height:1!important;min-height:46px!important;padding:0 22px!important}
+#IDX-main.IDX-category-search .select2-container .select2-selection{min-height:48px!important;border:1px solid var(--line)!important;border-radius:1px!important;background:var(--white)!important;box-shadow:none!important;display:flex;align-items:center}
+#IDX-main.IDX-category-search .select2-container--focus .select2-selection,#IDX-main.IDX-category-search .select2-container--open .select2-selection{border-color:var(--navy)!important}
+#IDX-main.IDX-category-search .select2-search__field{border:0!important;box-shadow:none!important;outline:none!important;min-height:0!important;margin:0!important;padding:4px 6px!important;font:400 16px/1.4 var(--sans)!important;color:var(--navy)!important;background:transparent!important}
+#IDX-main.IDX-category-search .select2-selection__choice{background:var(--navy)!important;color:var(--ivory)!important;border:0!important;border-radius:1px!important}
+#IDX-main.IDX-category-search .select2-selection__choice *{color:inherit!important}
+/* search tabs: one clean box per tab (IDX wraps each link in its own colored box) */
+#IDX-main nav:not([aria-label="Page Navigation"]):not(#IDX-detailsTopNav) *:not(a):not(a *){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+#IDX-main nav:not([aria-label="Page Navigation"]):not(#IDX-detailsTopNav) a{display:inline-flex!important;align-items:center;min-height:42px;padding:0 16px!important;font:500 13px/1 var(--sans)!important;letter-spacing:.06em!important;text-transform:uppercase;text-decoration:none!important}
+#IDX-main nav:not([aria-label="Page Navigation"]):not(#IDX-detailsTopNav) a *{background:transparent!important;border:0!important;padding:0!important;outline:0!important;font:inherit!important}
+.select2-container--open .select2-results__option--highlighted{background:var(--navy)!important;color:var(--ivory)!important}
