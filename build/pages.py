@@ -210,12 +210,6 @@ def page_bodies(h):
         </div>
         <div class="res-more"><a class="btn ghost" data-area-all href="{L['lee-county']}">See Every Listing</a></div>
       </div>
-      <aside class="res-map" aria-label="Map of homes for sale">
-        <div class="map-fallback">{h.lee_map().replace('class="lee-map"', 'class="lee-map static"', 1)}<a class="btn" href="{L['map']}">Browse Homes on the Map</a></div>
-        <div id="search-map">
-          <script charset="UTF-8" type="text/javascript" id="idxwidgetsrc-3875" src="https://search.ashrealestatehome.com/idx/mapwidgetjs.php?widgetid=3875"></script>
-        </div>
-      </aside>
     </div>
     <div class="search-ways">
       <a class="sway" href="{L['map']}"><strong>Map Search</strong><span>Draw an area or browse homes on the map.</span></a>

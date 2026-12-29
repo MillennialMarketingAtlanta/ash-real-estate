@@ -122,7 +122,7 @@
   }
 
   /* TEMP: class map of IDX pages (#ashdebug) */
-  if (location.hash === "#ashdebug") window.addEventListener("load", () => setTimeout(() => {
+  if (location.hash === "#ashdebug") setTimeout(() => {
     const out = [];
     const walk = (el, d) => {
       if (d > 11 || out.length > 700) return;
@@ -136,7 +136,7 @@
     const pre = document.createElement("pre"); pre.id = "ashdebug";
     pre.textContent = "ASHDUMP\n" + out.join("\n");
     document.body.prepend(pre);
-  }, 2500));
+  }, 3000);
 
   /* Property search forms: send the filters to the live IDX Broker results */
   const IDX_RES = "https://search.ashrealestatehome.com/idx/results/listings?idxID=e279";
