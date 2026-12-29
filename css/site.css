@@ -1387,3 +1387,7 @@ body:has(#IDX-main.IDX-page-listing){overflow-x:clip}
 #IDX-main nav:not([aria-label="Page Navigation"]):not(#IDX-detailsTopNav) a{display:inline-flex!important;align-items:center;min-height:42px;padding:0 16px!important;font:500 13px/1 var(--sans)!important;letter-spacing:.06em!important;text-transform:uppercase;text-decoration:none!important}
 #IDX-main nav:not([aria-label="Page Navigation"]):not(#IDX-detailsTopNav) a *{background:transparent!important;border:0!important;padding:0!important;outline:0!important;font:inherit!important}
 .select2-container--open .select2-results__option--highlighted{background:var(--navy)!important;color:var(--ivory)!important}
+#IDX-main .IDX-nav-items-container{display:flex!important;flex-wrap:wrap;gap:8px!important}
+#IDX-main .IDX-searchNavItem{margin:0!important;padding:0!important;float:none!important;width:auto!important}
+#IDX-main.IDX-category-search #IDX-addListingID{min-height:40px;padding:0 18px!important;background:transparent!important;color:var(--navy)!important;border:1px solid var(--navy)!important;border-radius:1px!important;font:500 13px/1 var(--sans)!important;letter-spacing:.06em!important;box-shadow:none!important}
+#IDX-main.IDX-category-search #IDX-addListingID:hover{background:var(--navy)!important;color:var(--ivory)!important}

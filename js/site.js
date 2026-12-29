@@ -131,17 +131,6 @@
     }
   }
 
-  /* TEMP: class map (#ashdebug) */
-  if (location.hash === "#ashdebug") setTimeout(() => {
-    const out = [];
-    const walk = (el, d) => { if (d > 9 || out.length > 120) return;
-      const c = (typeof el.className === "string" && el.className.trim()) ? "." + el.className.trim().split(/\s+/).join(".") : "";
-      out.push(d + " " + el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + c + " bg=" + getComputedStyle(el).backgroundColor);
-      [...el.children].forEach(ch => { if (ch.tagName !== "OPTION" && ch.tagName !== "OPTGROUP") walk(ch, d + 1); }); };
-    const m = document.getElementById("IDX-main"); if (m) walk(m, 0);
-    const pre = document.createElement("pre"); pre.id = "ashdebug"; pre.textContent = "ASHDUMP\n" + out.join("\n"); document.body.prepend(pre);
-  }, 2500);
-
   /* IDX listing page: photo mosaic across the top, price and key stats, full description, tidy links,
      similar homes, and the contact form moved to the bottom (Listed by courtesy kept under the photos) */
   function ashListing(m) {
