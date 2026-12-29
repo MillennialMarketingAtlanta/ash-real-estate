@@ -199,7 +199,7 @@ def page_bodies(h):
   <div class="wrap">
     <div class="search-ways">
       <a class="sway" href="{L['map']}"><strong>Map Search</strong><span>Draw an area or browse homes on the map.</span></a>
-      <a class="sway" href="{L['advanced']}"><strong>Advanced Search</strong><span>Filter by schools, lot size, year built and more.</span></a>
+      <a class="sway" href="{L['advanced']}"><strong>Advanced Search</strong><span>Filter by subdivision, lot size, year built and more.</span></a>
       <a class="sway" href="{L['address']}"><strong>Search by Address</strong><span>Look up a specific property.</span></a>
       <a class="sway" href="{L['listing-id']}"><strong>Search by MLS Number</strong><span>Go straight to a listing you've seen.</span></a>
     </div>
