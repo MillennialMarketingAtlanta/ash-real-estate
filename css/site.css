@@ -1391,3 +1391,4 @@ body:has(#IDX-main.IDX-page-listing){overflow-x:clip}
 #IDX-main .IDX-searchNavItem{margin:0!important;padding:0!important;float:none!important;width:auto!important}
 #IDX-main.IDX-category-search #IDX-addListingID{min-height:40px;padding:0 18px!important;background:transparent!important;color:var(--navy)!important;border:1px solid var(--navy)!important;border-radius:1px!important;font:500 13px/1 var(--sans)!important;letter-spacing:.06em!important;box-shadow:none!important}
 #IDX-main.IDX-category-search #IDX-addListingID:hover{background:var(--navy)!important;color:var(--ivory)!important}
+#IDX-main.IDX-page-listing :is(#IDX-similar-listings-title,#IDX-listingHeader,.IDX-contact-form__title,#IDX-detailsSimilar,.ash-contact-band){text-align:left!important}
