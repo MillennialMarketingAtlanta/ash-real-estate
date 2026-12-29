@@ -1366,3 +1366,12 @@ body:has(#IDX-main.IDX-page-listing){overflow-x:clip}
 #IDX-main.IDX-category-search :is(button[type=submit],input[type=submit],.IDX-btn-primary,[id*="submit" i],[class*="submit" i]){min-height:50px;padding:0 32px!important;background:var(--navy)!important;color:var(--ivory)!important;border:1px solid var(--navy)!important;border-radius:1px!important;font:500 15px/1 var(--sans)!important;letter-spacing:.04em!important;text-transform:none!important;text-shadow:none!important;box-shadow:none!important;background-image:none!important}
 #IDX-main.IDX-category-search :is(button[type=submit],input[type=submit],.IDX-btn-primary):hover{background:var(--navy-2)!important}
 #IDX-main.IDX-category-search :is(.IDX-panel,fieldset,.IDX-searchSection,[class*="Section"]){border-radius:0!important;box-shadow:none!important}
+/* v37b: outrank IDX's own #IDX-main button/img rules on the mosaic; map search touches */
+#IDX-main .ash-tile{padding:0!important;margin:0!important;border:0!important;border-radius:0!important;min-height:0!important;width:auto!important;height:auto!important;background:var(--navy)!important}
+#IDX-main .ash-tile img{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;margin:0!important;border-radius:0!important}
+#IDX-main .ash-allphotos{margin:0!important;border:0!important;border-radius:0!important;width:auto!important;background:var(--ivory)!important;color:var(--navy)!important;padding:0 22px!important}
+#IDX-main.IDX-page-mapsearch :is(#fly-to-options-containers,.pm-ccz-fly-to-field){background:transparent!important;border:0!important;padding:0!important;margin:0!important;box-shadow:none!important;width:100%!important}
+#IDX-main.IDX-page-mapsearch .idx-filter-button{display:inline-flex!important;align-items:center;gap:10px}
+#IDX-main.IDX-page-mapsearch #prime-map-search--results{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;align-content:start}
+#IDX-main.IDX-page-mapsearch #prime-map-search--results>*{margin:0!important;width:auto!important}
+#IDX-main.IDX-page-mapsearch #prime-map-search--results--header{grid-column:1/-1}
