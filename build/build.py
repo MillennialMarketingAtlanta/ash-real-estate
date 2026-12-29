@@ -107,7 +107,7 @@ IDX_LINKS = {
     "opelika": IDX_RES + "&ccz=city&city[]=34561&srt=newest",
     "lee-county": IDX_RES + "&ccz=county&county[]=1408&srt=newest",
     "new-construction": IDX_RES + "&a_subdivision[]=DAWSON+CORNER+VILLAS&a_subdivision[]=DICKSON+PLACE&a_subdivision[]=SWANN%27S+BRIDGE&srt=newest",
-    "map": IDX + "/map/mapsearch",
+    "map": IDX_RES + "&ccz=county&county[]=1408&a_propStatus[]=Active&srt=newest",  # map of active homes (the IDX map search page cannot default to Active)
     "advanced": IDX + "/search/advanced",
     "address": IDX + "/search/address",
     "listing-id": IDX + "/search/listingid",

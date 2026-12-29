@@ -1392,3 +1392,10 @@ body:has(#IDX-main.IDX-page-listing){overflow-x:clip}
 #IDX-main.IDX-category-search #IDX-addListingID{min-height:40px;padding:0 18px!important;background:transparent!important;color:var(--navy)!important;border:1px solid var(--navy)!important;border-radius:1px!important;font:500 13px/1 var(--sans)!important;letter-spacing:.06em!important;box-shadow:none!important}
 #IDX-main.IDX-category-search #IDX-addListingID:hover{background:var(--navy)!important;color:var(--ivory)!important}
 #IDX-main.IDX-page-listing :is(#IDX-similar-listings-title,#IDX-listingHeader,.IDX-contact-form__title,#IDX-detailsSimilar,.ash-contact-band){text-align:left!important}
+
+/* IDX results page with map (Map Search link): ASH buttons and navy price pins */
+#IDX-main:has(nav[aria-label="Page Navigation"]) [aria-label="Filter by"] :is(button,a){background:var(--white)!important;color:var(--navy)!important;border:1px solid var(--line)!important;border-radius:1px!important;box-shadow:none!important;font:500 13px/1 var(--sans)!important;letter-spacing:.06em!important;background-image:none!important}
+#IDX-main:has(nav[aria-label="Page Navigation"]) [aria-label="Filter by"] :is(button,a) *{color:inherit!important}
+#IDX-main:has(nav[aria-label="Page Navigation"]) [aria-label="Filter by"] button:is([type=submit],:last-of-type){background:var(--navy)!important;color:var(--ivory)!important;border-color:var(--navy)!important}
+#IDX-main .leaflet-marker-pane > div:not(.marker-cluster),#IDX-main .leaflet-marker-pane > div > div{background:var(--navy)!important;border-color:var(--navy)!important;color:var(--ivory)!important;box-shadow:none!important}
+#IDX-main .leaflet-marker-pane > div::after,#IDX-main .leaflet-marker-pane > div::before,#IDX-main .leaflet-marker-pane > div > div::after,#IDX-main .leaflet-marker-pane > div > div::before{border-top-color:var(--navy)!important}

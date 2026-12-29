@@ -113,6 +113,9 @@
 
   /* IDX Broker pages (they share this script through the wrapper) */
   if (location.hostname.indexOf("search.") === 0) {
+    /* Map Search opens on a map of active homes in Lee County (IDX's own map search page can't default to Active) */
+    const ACTIVE_MAP = "https://search.ashrealestatehome.com/idx/results/listings?idxID=e279&pt=1&ccz=county&county[]=1408&a_propStatus[]=Active&srt=newest";
+    document.querySelectorAll('a[href$="/idx/map/mapsearch"]').forEach(a => { a.href = ACTIVE_MAP; });
     const here = location.href.split(/[?#]/)[0];
     document.querySelectorAll("#IDX-main nav a[href], #IDX-main a[href$=\"/idx/search/advanced\"], #IDX-main a[href$=\"/idx/map/mapsearch\"], #IDX-main a[href$=\"/idx/search/address\"], #IDX-main a[href$=\"/idx/search/listingid\"]").forEach(a => {
       if (a.href.split(/[?#]/)[0] === here) a.setAttribute("aria-current", "page");
