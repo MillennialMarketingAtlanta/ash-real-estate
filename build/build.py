@@ -2,7 +2,7 @@
 Run: python3 build/build.py   (writes the .html files into the site root)
 Every output page is plain HTML, so the site deploys to GitHub Pages as-is."""
 import pathlib, html
-import datetime as _dt
+import datetime as _dt, hashlib as _hl
 
 OUT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -98,6 +98,23 @@ def header(active):
   <div class="nav-scrim" aria-hidden="true"></div>
 </header>'''
 
+
+# ---------------------------------------------------------------- IDX BROKER LINKS
+IDX = "https://search.ashrealestatehome.com/idx"
+IDX_RES = IDX + "/results/listings?idxID=e279&pt=1"
+IDX_LINKS = {
+    "auburn": IDX_RES + "&ccz=city&city[]=2007&srt=newest",
+    "opelika": IDX_RES + "&ccz=city&city[]=34561&srt=newest",
+    "lee-county": IDX_RES + "&ccz=county&county[]=1408&srt=newest",
+    "new-construction": IDX_RES + "&a_subdivision[]=DAWSON+CORNER+VILLAS&a_subdivision[]=DICKSON+PLACE&a_subdivision[]=SWANN%27S+BRIDGE&srt=newest",
+    "map": IDX + "/map/mapsearch",
+    "advanced": IDX + "/search/advanced",
+    "address": IDX + "/search/address",
+    "listing-id": IDX + "/search/listingid",
+}
+
+_ROOT = pathlib.Path(__file__).resolve().parent.parent
+ASSET_V = _hl.md5((_ROOT/'css/site.css').read_bytes() + (_ROOT/'js/site.js').read_bytes()).hexdigest()[:8]
 
 FOOTER = f'''<footer class="site-footer on-navy">
   <div class="wrap">
@@ -208,7 +225,7 @@ def page(file, title, desc, active, body, noindex=False):
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v={ASSET_V}">
 {'<link rel="preload" href="images/hero-poster.jpg" as="image" fetchpriority="high">' if file == "index.html" else ""}
 {"" if noindex else schema(file)}{INTRO_HEAD if file == "index.html" else ""}</head>
 <body{' class="home"' if file == "index.html" else ""}>
@@ -217,7 +234,7 @@ def page(file, title, desc, active, body, noindex=False):
 {body}
 </main>
 {FOOTER}
-<script src="js/site.js"></script>
+<script src="js/site.js?v={ASSET_V}"></script>
 <script src="https://www.remedire.com/api/public/leads.js?s=CXlGN7ZOtSt8bRguOPPU8zuK"
   data-source="CXlGN7ZOtSt8bRguOPPU8zuK" async
   onerror="var s=this;setTimeout(function(){{var n=document.createElement('script');n.src=s.src;n.async=true;n.setAttribute('data-source',s.getAttribute('data-source'));document.body.appendChild(n)}},30000)"></script>
@@ -234,9 +251,9 @@ from leemap import lee_map
 
 
 AREAS = [
-    ("auburn", "Auburn", "Tree-lined streets, a lively downtown and neighborhoods where people know each other by name, from long-established addresses to newer communities.", "search.html#auburn", "Explore Auburn Homes"),
-    ("opelika", "Opelika", "Restored brick storefronts along Railroad Avenue, a local dining scene worth lingering over and golf at Grand National just down the road.", "search.html#opelika", "Explore Opelika Homes"),
-    ("county", "Smiths Station and Lee County", "Room to breathe in Smiths Station, Salem and Beauregard, with established subdivisions, wooded lots and acreage at a slower pace.", "search.html#lee-county", "Explore Lee County Homes"),
+    ("auburn", "Auburn", "Tree-lined streets, a lively downtown and neighborhoods where people know each other by name, from long-established addresses to newer communities.", IDX_LINKS["auburn"], "Explore Auburn Homes"),
+    ("opelika", "Opelika", "Restored brick storefronts along Railroad Avenue, a local dining scene worth lingering over and golf at Grand National just down the road.", IDX_LINKS["opelika"], "Explore Opelika Homes"),
+    ("county", "Smiths Station and Lee County", "Room to breathe in Smiths Station, Salem and Beauregard, with established subdivisions, wooded lots and acreage at a slower pace.", IDX_LINKS["lee-county"], "Explore Lee County Homes"),
 ]
 
 
@@ -305,20 +322,6 @@ def carousel(items):
   <div class="car-count"><span>Drag to explore</span><span data-car-count></span></div>
 </div>'''
 
-
-# ---------------------------------------------------------------- IDX BROKER LINKS
-IDX = "https://search.ashrealestatehome.com/idx"
-IDX_RES = IDX + "/results/listings?idxID=e279&pt=1"
-IDX_LINKS = {
-    "auburn": IDX_RES + "&ccz=city&city[]=2007&srt=newest",
-    "opelika": IDX_RES + "&ccz=city&city[]=34561&srt=newest",
-    "lee-county": IDX_RES + "&ccz=county&county[]=1408&srt=newest",
-    "new-construction": IDX_RES + "&a_subdivision[]=DAWSON+CORNER+VILLAS&a_subdivision[]=DICKSON+PLACE&a_subdivision[]=SWANN%27S+BRIDGE&srt=newest",
-    "map": IDX + "/map/mapsearch",
-    "advanced": IDX + "/search/advanced",
-    "address": IDX + "/search/address",
-    "listing-id": IDX + "/search/listingid",
-}
 
 QS_FIELDS = '''
   <div class="field"><label for="q-loc">Location</label><input id="q-loc" name="location" placeholder="City, neighborhood or ZIP" autocomplete="off"></div>
@@ -469,8 +472,8 @@ page("idx-wrapper.html", "Search Homes | ASH Real Estate",
 _w = clean_links((OUT / "idx-wrapper.html").read_text())
 _w = _re.sub(r'\s*<!--MLS-->.*?<!--/MLS-->', '', _w, flags=_re.S)
 _w = _re.sub(r'(href|src)="(?!https?:|mailto:|tel:|#|data:)([^"]+)"', lambda m: f'{m.group(1)}="{SITE}/{m.group(2).lstrip("/")}"', _w)
-_w = _w.replace('<link rel="stylesheet" href="' + SITE + '/css/site.css">',
-                '<link rel="stylesheet" href="' + SITE + '/css/site.css">\n<meta name="robots" content="noindex">')
+_w = _w.replace('<link rel="stylesheet" href="' + SITE + f'/css/site.css?v={ASSET_V}">',
+                '<link rel="stylesheet" href="' + SITE + f'/css/site.css?v={ASSET_V}">\n<meta name="robots" content="noindex">')
 _w = _re.sub(r'<link rel="canonical"[^>]*>\n?', '', _w)
 _w = _re.sub(r'<meta property="og:url"[^>]*>\n?', '', _w)
 _w = _re.sub(r'<script src="https://www.remedire.com[^>]*>\s*</script>\n?', '', _w, flags=_re.S)
