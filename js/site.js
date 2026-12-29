@@ -301,13 +301,6 @@
     setTimeout(() => mo.disconnect(), 20000);
   });
 
-  if (location.search.indexOf("mapdebug") > -1) setTimeout(() => {
-    const pre = document.createElement("pre"); pre.style.cssText = "white-space:pre-wrap;font-size:11px;padding:20px;background:#fff";
-    const m = document.getElementById("search-map");
-    pre.textContent = "idx:" + typeof window.idx + " L:" + typeof window.L + " jQuery:" + typeof window.jQuery + "\n" + (m ? m.innerHTML.replace(/<style[\s\S]*?<\/style>/g, "[style]").slice(0, 2500) : "no map");
-    document.querySelector(".res-head").before(pre);
-  }, 6000);
-
   /* Search page: area chips, heading and "see every listing" follow ?area= */
   const areaChips = document.querySelector(".area-chips");
   if (areaChips) {

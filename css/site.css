@@ -1179,3 +1179,10 @@ body:not(.home) .site-header :focus-visible{outline-color:var(--navy)}
 #IDX-main:has(a[href="#saveProperty"]) [role=tabpanel]{color:var(--navy)}
 #IDX-main:has(a[href="#saveProperty"]) input:not([type=submit]):not([type=checkbox]):not([type=radio]),#IDX-main:has(a[href="#saveProperty"]) textarea,#IDX-main:has(a[href="#saveProperty"]) select{border-radius:0!important;border:1px solid var(--line)!important;box-shadow:none!important;font-family:var(--sans)!important}
 #IDX-main:has(a[href="#saveProperty"]) input:focus,#IDX-main:has(a[href="#saveProperty"]) textarea:focus,#IDX-main:has(a[href="#saveProperty"]) select:focus{border-color:var(--navy)!important;outline:2px solid rgba(7,22,56,.15)!important}
+
+/* Map panel: IDX map widget over a static county map with a link to the full IDX map search,
+   which shows whenever the widget can't draw its map */
+.res-map .map-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:28px;background:var(--ivory)}
+.res-map .map-fallback .lee-map{width:100%;height:auto;max-height:70%}
+.res-map #search-map{position:absolute;inset:0;z-index:1}
+.res-map #search-map:has(.idx-map-placeholder){visibility:hidden}
