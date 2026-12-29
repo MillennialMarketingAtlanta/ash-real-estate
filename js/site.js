@@ -283,14 +283,15 @@
       const row = box.querySelector(".IDX-showcaseRow");
       if (!row) return false;
       decorateCards(box);
-      if (car && !car.dataset.on) { car.dataset.on = "1"; setupCarousel(car, row); }
-      if (!car && !box.querySelector(".ash-grid")) {
-        /* search page: gather every card into one simple grid (the widget nests them in table rows) */
+      if (!box.querySelector(".ash-grid")) {
+        /* gather every card into one simple container (the widget nests them in table rows):
+           a sideways track for the homepage carousel, a grid on the search page */
         const grid = document.createElement("div");
-        grid.className = "ash-grid";
+        grid.className = car ? "ash-grid ash-track" : "ash-grid";
         box.querySelectorAll(".IDX-showcaseCell").forEach(cell => grid.appendChild(cell));
         const gal = box.querySelector('[id^="IDX-showcaseGallery"]');
         if (gal) { gal.after(grid); gal.hidden = true; } else box.appendChild(grid);
+        if (car && !car.dataset.on) { car.dataset.on = "1"; setupCarousel(car, grid); }
       }
       box.classList.add("loaded");
       return true;

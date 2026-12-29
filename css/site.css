@@ -1119,11 +1119,14 @@ body:not(.home) .site-header :focus-visible{outline-color:var(--navy)}
 :is(#home-featured,#search-grid) .ash-view{order:5;flex:0 0 auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:42px;padding:0 20px;margin-top:16px!important;border:1px solid var(--navy);color:var(--navy);background:transparent;font:500 14px/1 var(--sans);letter-spacing:.04em;text-decoration:none;transition:background .2s,color .2s}
 :is(#home-featured,#search-grid) .ash-view:hover,:is(#home-featured,#search-grid) .ash-view:focus-visible{background:var(--navy);color:var(--ivory)}
 /* Homepage: one row that scrolls sideways, three cards across on desktop, driven by the draggable bar under it */
-#home-featured .IDX-showcaseRow{display:grid!important;grid-auto-flow:column;grid-auto-columns:calc((100% - 64px)/3);gap:32px;width:100%!important;margin:0!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
-#home-featured .IDX-showcaseRow::-webkit-scrollbar{display:none}
+#home-featured .ash-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 64px)/3);gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+#home-featured .ash-track::-webkit-scrollbar{display:none}
 #home-featured .IDX-showcaseCell{scroll-snap-align:start}
-@media(max-width:960px){#home-featured .IDX-showcaseRow{grid-auto-columns:calc((100% - 24px)/2);gap:24px}}
-@media(max-width:600px){#home-featured .IDX-showcaseRow{grid-auto-columns:86%;gap:16px}}
+@media(max-width:960px){#home-featured .ash-track{grid-auto-columns:calc((100% - 24px)/2);gap:24px}}
+@media(max-width:600px){#home-featured .ash-track{grid-auto-columns:86%;gap:16px}}
+#home-featured [id^="IDX-showcaseGallery"][hidden]{display:none!important}
+:is(#home-featured,#search-grid) .IDX-showcaseContainer::after{content:"";order:5;flex:0 0 100%;height:0}
+:is(#home-featured,#search-grid) .ash-view{order:6}
 .idx-carousel .car-bar{display:none}
 .idx-carousel[data-on] .car-bar{display:block}
 /* Search page grid: rows flatten into one grid */
@@ -1132,7 +1135,7 @@ body:not(.home) .site-header :focus-visible{outline-color:var(--navy)}
 #search-grid .IDX-showcasePrice{font-size:24px}
 @media(max-width:1380px){#search-grid .ash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){#search-grid .ash-grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){:is(#home-featured,#search-grid) .IDX-showcasePhoto{transition:none}#home-featured .IDX-showcaseRow{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){:is(#home-featured,#search-grid) .IDX-showcasePhoto{transition:none}#home-featured .ash-track{scroll-behavior:auto}}
 
 /* Search page: results header, area chips, grid of homes with the map beside it */
 .results{padding:clamp(40px,4vw,64px) 0 clamp(64px,6vw,96px);background:var(--white)}
