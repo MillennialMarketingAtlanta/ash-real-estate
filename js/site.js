@@ -163,8 +163,8 @@
     hero.className = "ash-hero";
     m.insertBefore(hero, m.firstChild);
     const srcs = photo ? [...photo.querySelectorAll(".swiper-slide img")].map(i => i.getAttribute("data-src") || i.getAttribute("src") || "").filter(s => s && !/^data:/.test(s)) : [];
-    if (photo && srcs.length >= 5) {
-      hero.classList.add("ash-mosaic");
+    if (photo && srcs.length) {
+      hero.classList.add("ash-mosaic", "ash-n" + Math.min(srcs.length, 5));
       const gal = document.createElement("div");
       gal.className = "ash-gallery"; gal.hidden = true;
       gal.setAttribute("role", "dialog"); gal.setAttribute("aria-modal", "true"); gal.setAttribute("aria-label", "Photos of " + titleCase(streetText));

@@ -1420,3 +1420,17 @@ body:has(#IDX-main.IDX-page-listing){overflow-x:clip}
 #IDX-main .IDX-contactInfo{font-size:16px!important}
 #IDX-main .IDX-contactInfo .IDX-contact__name::before{content:"Your Agent";display:block;font:500 12px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--slate);margin-bottom:8px}
 #IDX-main .IDX-contactForm .IDX-contact__actions{flex-direction:row!important;flex-wrap:wrap;align-items:center!important;gap:12px 20px!important}
+
+/* photo layouts for listings with fewer than five photos */
+.ash-hero.ash-mosaic.ash-n1{grid-template-columns:1fr;grid-template-rows:1fr}
+.ash-hero.ash-mosaic.ash-n2{grid-template-columns:1fr 1fr;grid-template-rows:1fr}
+.ash-hero.ash-mosaic.ash-n3{grid-template-columns:2fr 1fr}
+.ash-hero.ash-mosaic.ash-n4{grid-template-columns:2fr 1fr 1fr}
+.ash-hero.ash-n1 .ash-tile:first-child,.ash-hero.ash-n2 .ash-tile:first-child{grid-row:auto}
+.ash-hero.ash-n4 .ash-tile:nth-child(4){grid-column:2/4}
+@media(min-width:801px){.ash-hero.ash-n1{height:clamp(380px,72vh,800px)}}
+@media(max-width:800px){.ash-hero.ash-mosaic.ash-n2,.ash-hero.ash-mosaic.ash-n3,.ash-hero.ash-mosaic.ash-n4{grid-template-columns:1fr}.ash-hero.ash-n4 .ash-tile:nth-child(4){grid-column:auto}}
+/* gallery: previous arrow points left, no tint on slides */
+#IDX-primaryPhoto .swiper-button-prev img{transform:rotate(180deg)}
+#IDX-primaryPhoto .swiper-slide,#IDX-primaryPhoto .swiper-slide img{opacity:1!important;filter:none!important}
+#IDX-primaryPhoto .swiper-slide::before,#IDX-primaryPhoto .swiper-slide::after{display:none!important}
