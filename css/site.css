@@ -1434,3 +1434,8 @@ body:has(#IDX-main.IDX-page-listing){overflow-x:clip}
 #IDX-primaryPhoto .swiper-button-prev img{transform:rotate(180deg)}
 #IDX-primaryPhoto .swiper-slide,#IDX-primaryPhoto .swiper-slide img{opacity:1!important;filter:none!important}
 #IDX-primaryPhoto .swiper-slide::before,#IDX-primaryPhoto .swiper-slide::after{display:none!important}
+
+.ash-contact-title{margin:0!important;font:400 clamp(32px,3.2vw,46px)/1.1 var(--serif)!important;color:var(--navy)!important;letter-spacing:-.01em}
+#IDX-main .IDX-contactForm .IDX-submit-btn{height:auto!important;min-height:52px!important;line-height:1!important;margin:0!important;padding:0 36px!important;font-size:15px!important}
+#IDX-main .IDX-contactForm .IDX-contact__actions{padding:0!important;margin:4px 0 0!important}
+.idx-main .wrap>#IDX-main~*,.idx-main .wrap>#IDX-main~* *{font:400 12px/1.6 var(--sans)!important;color:var(--slate)!important}

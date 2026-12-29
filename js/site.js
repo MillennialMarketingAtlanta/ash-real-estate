@@ -259,7 +259,11 @@
         (similar || wrapper).after(band);
         const h = contact.querySelector("#IDX-listingHeader");
         if (h && h.firstChild && h.firstChild.nodeType === 3) h.firstChild.textContent = "Interested in This Home? ";
-        if (h && !contact.querySelector(".ash-contact-lede")) { const p = document.createElement("p"); p.className = "ash-contact-lede"; p.textContent = "Ask a question or request a private showing, and we'll be in touch."; h.after(p); }
+        if (h && !contact.querySelector(".ash-contact-lede")) {
+          const t = document.createElement("h2"); t.className = "ash-contact-title"; t.textContent = "Interested in This Home?";
+          const p = document.createElement("p"); p.className = "ash-contact-lede"; p.textContent = "Ask a question or request a private showing, and we'll be in touch.";
+          h.after(t, p); h.style.display = "none";
+        }
         const msg = contact.querySelector("textarea");
         if (msg && !msg.value && streetText) msg.value = "I'd like more information about " + titleCase(streetText) + ".";
       }
