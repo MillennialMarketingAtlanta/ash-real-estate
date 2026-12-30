@@ -1457,10 +1457,10 @@ body:has(#IDX-main.IDX-page-listing){overflow-x:clip}
 #IDX-main.IDX-page-listing .IDX-similar-listings--address-street{color:var(--navy)!important;margin-top:6px!important}
 #IDX-main.IDX-page-listing .IDX-similar-listings--redirect{display:block!important;position:static!important}
 /* similar listings v2: photo fills the card, tidy text and button */
-#IDX-main.IDX-page-listing .IDX-similar-listings--item,#IDX-main.IDX-page-listing a.IDX-similar-listings--item-image,#IDX-main.IDX-page-listing img.IDX-similar-listings--item-image,#IDX-main.IDX-page-listing .IDX-similar-listings--info,#IDX-main.IDX-page-listing .IDX-similar-listings--details{width:100%!important;max-width:none!important;min-width:0!important}
-#IDX-main.IDX-page-listing a.IDX-similar-listings--item-image{aspect-ratio:4/3!important;overflow:hidden!important}
-#IDX-main.IDX-page-listing img.IDX-similar-listings--item-image{height:100%!important;max-height:none!important;object-fit:cover!important}
-#IDX-main.IDX-page-listing .IDX-similar-listings--item-MLSLogo{width:44px!important;right:10px!important;top:10px!important;left:auto!important}
-#IDX-main.IDX-page-listing .IDX-similar-listings--address span{display:inline!important;margin:0!important;padding:0!important}
-#IDX-main.IDX-page-listing .IDX-similar-listings--address span.IDX-similar-listings--address-street{display:block!important;margin:6px 0 0!important}
-#IDX-main.IDX-page-listing .IDX-similar-listings--redirect a{width:100%!important;justify-content:center;height:auto!important;min-height:44px!important;line-height:1!important}
+html body #IDX-main.IDX-page-listing #IDX-detailsSimilar .IDX-similar-listings--item,html body #IDX-main.IDX-page-listing #IDX-detailsSimilar a.IDX-similar-listings--item-image,html body #IDX-main.IDX-page-listing #IDX-detailsSimilar img.IDX-similar-listings--item-image,html body #IDX-main.IDX-page-listing #IDX-detailsSimilar .IDX-similar-listings--info,html body #IDX-main.IDX-page-listing #IDX-detailsSimilar .IDX-similar-listings--details{width:100%!important;max-width:none!important;min-width:0!important}
+html body #IDX-main.IDX-page-listing #IDX-detailsSimilar a.IDX-similar-listings--item-image{aspect-ratio:4/3!important;overflow:hidden!important}
+html body #IDX-main.IDX-page-listing #IDX-detailsSimilar img.IDX-similar-listings--item-image{height:100%!important;max-height:none!important;object-fit:cover!important}
+html body #IDX-main.IDX-page-listing #IDX-detailsSimilar .IDX-similar-listings--item-MLSLogo{width:44px!important;right:10px!important;top:10px!important;left:auto!important}
+html body #IDX-main.IDX-page-listing #IDX-detailsSimilar .IDX-similar-listings--address span{display:inline!important;margin:0!important;padding:0!important}
+html body #IDX-main.IDX-page-listing #IDX-detailsSimilar .IDX-similar-listings--address span.IDX-similar-listings--address-street{display:block!important;margin:6px 0 0!important}
+html body #IDX-main.IDX-page-listing #IDX-detailsSimilar .IDX-similar-listings--redirect a{width:100%!important;justify-content:center;height:auto!important;min-height:44px!important;line-height:1!important}
