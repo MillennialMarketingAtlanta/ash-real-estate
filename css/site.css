@@ -1464,3 +1464,5 @@ html body #IDX-main.IDX-page-listing #IDX-detailsSimilar .IDX-similar-listings--
 html body #IDX-main.IDX-page-listing #IDX-detailsSimilar .IDX-similar-listings--address span{display:inline!important;margin:0!important;padding:0!important}
 html body #IDX-main.IDX-page-listing #IDX-detailsSimilar .IDX-similar-listings--address span.IDX-similar-listings--address-street{display:block!important;margin:6px 0 0!important}
 html body #IDX-main.IDX-page-listing #IDX-detailsSimilar .IDX-similar-listings--redirect a{width:100%!important;justify-content:center;height:auto!important;min-height:44px!important;line-height:1!important}
+/* contact details: more room between the form and the brokerage details */
+@media(min-width:861px){html body #IDX-main .IDX-contact-information{padding:clamp(8px,1vw,16px) 0 0 clamp(40px,4vw,72px)!important}}
