@@ -488,5 +488,5 @@ _w = _re.sub(r'<link rel="canonical"[^>]*>\n?', '', _w)
 _w = _re.sub(r'<meta property="og:url"[^>]*>\n?', '', _w)
 _w = _re.sub(r'<script src="https://www.remedire.com[^>]*>\s*</script>\n?', '', _w, flags=_re.S)
 # IDX caches the wrapper, so its CSS/JS links stay unversioned: new deploys reach IDX pages without a cache clear
-_w = _w.replace(f"/css/site.css?v={ASSET_V}", "/css/site.css").replace(f"/js/site.js?v={ASSET_V}", "/js/site.js")
+# _w = _w.replace(f"/css/site.css?v={ASSET_V}", "/css/site.css").replace(f"/js/site.js?v={ASSET_V}", "/js/site.js")
 (OUT / "idx-wrapper.html").write_text(_w)
