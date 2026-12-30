@@ -1418,7 +1418,7 @@ body:has(#IDX-main.IDX-page-listing){overflow-x:clip}
 #IDX-main .IDX-contactForm .IDX-customRegistrationFields>*{background:transparent!important}
 #IDX-main .IDX-contact-information{border-left:0!important;padding:clamp(8px,1vw,16px) 0 0!important}
 #IDX-main .IDX-contactInfo{font-size:16px!important}
-#IDX-main .IDX-contactInfo .IDX-contact__name::before{content:"Your Agent";display:block;font:500 12px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--slate);margin-bottom:8px}
+#IDX-main .IDX-contactInfo .IDX-contact__name::before{content:"Questions? Contact";display:block;font:500 12px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--slate);margin-bottom:8px}
 #IDX-main .IDX-contactForm .IDX-contact__actions{flex-direction:row!important;flex-wrap:wrap;align-items:center!important;gap:12px 20px!important}
 
 /* photo layouts for listings with fewer than five photos */
@@ -1439,3 +1439,20 @@ body:has(#IDX-main.IDX-page-listing){overflow-x:clip}
 #IDX-main .IDX-contactForm .IDX-submit-btn{height:auto!important;min-height:52px!important;line-height:1!important;margin:0!important;padding:0 36px!important;font-size:15px!important}
 #IDX-main .IDX-contactForm .IDX-contact__actions{padding:0!important;margin:4px 0 0!important}
 .idx-main .wrap>#IDX-main~*,.idx-main .wrap>#IDX-main~* *{font:400 12px/1.6 var(--sans)!important;color:var(--slate)!important}
+
+#IDX-main .IDX-contactInfo .ash-ci{display:block;margin-top:6px;color:var(--slate)!important;text-decoration:none}
+#IDX-main .IDX-contactInfo a.ash-ci{color:var(--navy)!important}
+#IDX-main .IDX-contactInfo a.ash-ci:hover{text-decoration:underline}
+#IDX-main .IDX-contactInfo span.ash-ci{margin-top:14px}
+
+/* similar listings: photo on top, details underneath (IDX lays the text over the photo) */
+#IDX-main.IDX-page-listing .IDX-similar-listings--item{overflow:visible!important;height:auto!important}
+#IDX-main.IDX-page-listing .IDX-similar-listings--item::before,#IDX-main.IDX-page-listing .IDX-similar-listings--item::after,#IDX-main.IDX-page-listing a.IDX-similar-listings--item-image::before,#IDX-main.IDX-page-listing a.IDX-similar-listings--item-image::after{display:none!important}
+#IDX-main.IDX-page-listing a.IDX-similar-listings--item-image{position:relative!important;height:auto!important}
+#IDX-main.IDX-page-listing .IDX-similar-listings--info{position:static!important;inset:auto!important;transform:none!important;width:auto!important;height:auto!important;background:transparent!important;text-shadow:none!important;opacity:1!important;padding:16px 0 0!important}
+#IDX-main.IDX-page-listing .IDX-similar-listings--info *{text-shadow:none!important;background:transparent!important}
+#IDX-main.IDX-page-listing .IDX-similar-listings--details{position:static!important;padding:0!important;margin:0!important}
+#IDX-main.IDX-page-listing .IDX-similar-listings--price{margin-bottom:4px!important}
+#IDX-main.IDX-page-listing .IDX-similar-listings--address,#IDX-main.IDX-page-listing .IDX-similar-listings--address span{display:block!important}
+#IDX-main.IDX-page-listing .IDX-similar-listings--address-street{color:var(--navy)!important;margin-top:6px!important}
+#IDX-main.IDX-page-listing .IDX-similar-listings--redirect{display:block!important;position:static!important}

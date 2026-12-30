@@ -124,6 +124,13 @@
       if (/MLS/.test(own) && /reliable but not guaranteed|All rights reserved/i.test(own)) el.classList.add("ash-disclaimer");
     });
     tagDisclaimer(); setTimeout(tagDisclaimer, 1500);
+    /* Contact details beside IDX lead forms: the brokerage, not one agent (leads come to ASH) */
+    document.querySelectorAll("#IDX-main .IDX-contactInfo").forEach(box => {
+      box.innerHTML = '<div class="IDX-contact__name">ASH Real Estate</div>' +
+        '<a class="ash-ci" href="tel:+13342461646">(334) 246-1646</a>' +
+        '<a class="ash-ci" href="mailto:info@ashrealestatehome.com">info@ashrealestatehome.com</a>' +
+        '<span class="ash-ci">326 N. College Street<br>Auburn, AL 36830</span>';
+    });
     document.querySelectorAll("#IDX-main nav a[href], #IDX-main a[href$=\"/idx/search/advanced\"], #IDX-main a[href$=\"/idx/map/mapsearch\"], #IDX-main a[href$=\"/idx/search/address\"], #IDX-main a[href$=\"/idx/search/listingid\"]").forEach(a => {
       if (a.href.split(/[?#]/)[0] === here) a.setAttribute("aria-current", "page");
     });
